@@ -2,17 +2,15 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <!-- iOS & Android PWA 전체화면 및 Safe Area(노치/다이나믹 아일랜드) 완벽 대응 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="NC 터미널" />
-  <meta name="theme-color" content="#0a0a0f" />
+  <meta name="apple-mobile-web-app-title" content="용병 터미널" />
+  <meta name="theme-color" content="#0a0b10" />
 
-  <title>나이트 시티 용병 터미널 v2.1 // NC2077</title>
+  <title>나이트 시티 용병 터미널 v2.2 // NC2077</title>
 
-  <!-- 동적 생성 512x512 PNG 아이콘 & PWA Manifest 연결 -->
   <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="180x180" href="" />
   <link id="favicon-link" rel="icon" type="image/png" href="" />
   <link id="manifest-link" rel="manifest" href="" />
@@ -26,10 +24,9 @@
     :root {
       --cp-yellow: #fcee0a;
       --cp-cyan: #00f0ff;
-      --cp-red: #ff003c;
-      --cp-bg: #090a0f;
+      --cp-crimson: #ff2a6d;
+      --cp-bg: #0a0b10;
       --cp-surface: #12141e;
-      --cp-surface-2: #191c2a;
     }
 
     * {
@@ -51,11 +48,11 @@
 
     body {
       background-image:
-        radial-gradient(circle at 8% 0%, rgba(0, 240, 255, 0.08), transparent 36%),
-        radial-gradient(circle at 92% 92%, rgba(255, 0, 60, 0.08), transparent 40%);
+        radial-gradient(circle at 10% 0%, rgba(0, 240, 255, 0.08), transparent 36%),
+        radial-gradient(circle at 90% 90%, rgba(255, 42, 109, 0.08), transparent 40%);
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 2.5rem);
     }
 
-    /* 미세한 스캔라인 오버레이 */
     body::after {
       content: "";
       position: fixed;
@@ -63,39 +60,23 @@
       pointer-events: none;
       background: repeating-linear-gradient(
         0deg,
-        rgba(0, 0, 0, 0.13) 0px,
-        rgba(0, 0, 0, 0.13) 1px,
+        rgba(0, 0, 0, 0.12) 0px,
+        rgba(0, 0, 0, 0.12) 1px,
         transparent 1px,
         transparent 3px
       );
       z-index: 60;
-      opacity: 0.32;
+      opacity: 0.28;
     }
 
     .font-cyber {
       font-family: 'Chakra Petch', ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
-    /* Safe Area 대응 유틸리티 */
     .safe-top {
-      padding-top: calc(env(safe-area-inset-top, 0px) + 0.6rem);
+      padding-top: calc(env(safe-area-inset-top, 0px) + 0.55rem);
     }
 
-    .safe-bottom {
-      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.4rem);
-    }
-
-    .main-bottom-pad {
-      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 5.6rem);
-    }
-
-    @media (min-width: 768px) {
-      .main-bottom-pad {
-        padding-bottom: 2.5rem;
-      }
-    }
-
-    /* 각진 사이버펑크 모서리 */
     .cp-clip {
       clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
     }
@@ -115,16 +96,15 @@
       border: 1px solid rgba(252, 238, 10, 0.45);
     }
 
-    .cp-card-red {
-      background: linear-gradient(155deg, rgba(255, 0, 60, 0.11), rgba(18, 20, 30, 0.97));
-      border: 1px solid rgba(255, 0, 60, 0.5);
+    .cp-card-crimson {
+      background: linear-gradient(155deg, rgba(255, 42, 109, 0.11), rgba(18, 20, 30, 0.97));
+      border: 1px solid rgba(255, 42, 109, 0.5);
     }
 
     .glow-yellow { text-shadow: 0 0 10px rgba(252, 238, 10, 0.45); }
     .glow-cyan { text-shadow: 0 0 10px rgba(0, 240, 255, 0.45); }
-    .glow-red { text-shadow: 0 0 10px rgba(255, 0, 60, 0.5); }
+    .glow-crimson { text-shadow: 0 0 10px rgba(255, 42, 109, 0.5); }
 
-    /* 커스텀 레인지 슬라이더 */
     input[type="range"].cp-slider {
       -webkit-appearance: none;
       appearance: none;
@@ -141,38 +121,24 @@
       width: 20px;
       height: 20px;
       background: var(--cp-yellow);
-      border: 2px solid #090a0f;
+      border: 2px solid #0a0b10;
       clip-path: polygon(22% 0%, 100% 0%, 78% 100%, 0% 100%);
       box-shadow: 0 0 10px rgba(252, 238, 10, 0.8);
       cursor: pointer;
     }
 
-    /* 네비게이션 탭 활성 상태 */
-    .nav-tab {
-      color: #8b94a8;
-      transition: color 0.16s ease, transform 0.1s ease;
+    .top-tab {
+      color: #94a3b8;
+      border-bottom: 2px solid transparent;
+      transition: all 0.16s ease;
     }
 
-    .nav-tab:active {
-      transform: scale(0.95);
-    }
-
-    .nav-tab.active {
+    .top-tab.active {
       color: var(--cp-yellow);
+      border-bottom-color: var(--cp-yellow);
+      background: rgba(252, 238, 10, 0.08);
     }
 
-    .nav-tab.active .tab-bar {
-      opacity: 1;
-      transform: scaleX(1);
-    }
-
-    .tab-bar {
-      opacity: 0;
-      transform: scaleX(0.3);
-      transition: all 0.2s ease;
-    }
-
-    /* 수집 완료 카드 스타일 */
     .item-done {
       border-color: rgba(0, 240, 255, 0.65) !important;
       background: linear-gradient(155deg, rgba(0, 240, 255, 0.09), rgba(12, 14, 22, 0.98)) !important;
@@ -184,11 +150,9 @@
       opacity: 0.88;
     }
 
-    /* 가로 스크롤바 숨김 */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* 토스트 애니메이션 */
     @keyframes toastIn {
       from { transform: translate(-50%, 14px); opacity: 0; }
       to { transform: translate(-50%, 0); opacity: 1; }
@@ -198,7 +162,7 @@
     }
   </style>
 
-  <!-- 512x512 사이버 스컬/터미널 PNG 아이콘 및 동적 PWA Manifest 생성 -->
+  <!-- 동적 512x512 사이버 스컬 PNG 아이콘 & PWA Manifest 생성 -->
   <script>
     (function initPwaAssets() {
       try {
@@ -208,11 +172,9 @@
         canvas.height = size;
         const ctx = canvas.getContext('2d');
 
-        // 1. 다크 배경 (#0B0C14)
-        ctx.fillStyle = '#0B0C14';
+        ctx.fillStyle = '#0A0B10';
         ctx.fillRect(0, 0, size, size);
 
-        // 미세 사이버 그리드
         ctx.strokeStyle = 'rgba(0, 240, 255, 0.08)';
         ctx.lineWidth = 2;
         for (let i = 32; i < size; i += 48) {
@@ -220,15 +182,14 @@
           ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(size, i); ctx.stroke();
         }
 
-        // 중앙 방사형 네온 글로우
         const grad = ctx.createRadialGradient(256, 220, 20, 256, 256, 260);
         grad.addColorStop(0, 'rgba(252, 238, 10, 0.16)');
         grad.addColorStop(0.55, 'rgba(0, 240, 255, 0.08)');
-        grad.addColorStop(1, 'rgba(11, 12, 20, 0)');
+        grad.addColorStop(1, 'rgba(10, 11, 16, 0)');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, size, size);
 
-        // 2. 각진 네온 옐로우 외곽 프레임
+        // 네온 옐로우 외곽 프레임
         ctx.save();
         ctx.strokeStyle = '#FCEE0A';
         ctx.lineWidth = 14;
@@ -245,11 +206,9 @@
         ctx.stroke();
         ctx.restore();
 
-        // 3. 미래형 사이버 스컬 엠블럼 (중앙 상단)
+        // 사이버 스컬 엠블럼
         ctx.save();
         ctx.translate(256, 198);
-
-        // 스컬 외곽 (시안 글로우)
         ctx.strokeStyle = '#00F0FF';
         ctx.fillStyle = '#121524';
         ctx.lineWidth = 10;
@@ -270,101 +229,64 @@
         ctx.fill();
         ctx.stroke();
 
-        // 사이버 바이저 아이 (네온 옐로우)
+        // 바이저 아이
         ctx.shadowColor = 'rgba(252, 238, 10, 0.85)';
         ctx.shadowBlur = 14;
         ctx.fillStyle = '#FCEE0A';
         ctx.beginPath();
-        ctx.moveTo(-54, -18);
-        ctx.lineTo(-10, -8);
-        ctx.lineTo(-16, 18);
-        ctx.lineTo(-52, 10);
-        ctx.closePath();
+        ctx.moveTo(-54, -18); ctx.lineTo(-10, -8); ctx.lineTo(-16, 18); ctx.lineTo(-52, 10); ctx.closePath();
         ctx.fill();
-
         ctx.beginPath();
-        ctx.moveTo(54, -18);
-        ctx.lineTo(10, -8);
-        ctx.lineTo(16, 18);
-        ctx.lineTo(52, 10);
-        ctx.closePath();
+        ctx.moveTo(54, -18); ctx.lineTo(10, -8); ctx.lineTo(16, 18); ctx.lineTo(52, 10); ctx.closePath();
         ctx.fill();
 
-        // 코 & 턱선 사이버 슬릿
-        ctx.fillStyle = '#FF003C';
-        ctx.shadowColor = 'rgba(255, 0, 60, 0.8)';
+        // 크림슨 노즈 & 시안 치아
+        ctx.fillStyle = '#FF2A6D';
+        ctx.shadowColor = 'rgba(255, 42, 109, 0.8)';
         ctx.beginPath();
-        ctx.moveTo(0, 16);
-        ctx.lineTo(12, 42);
-        ctx.lineTo(-12, 42);
-        ctx.closePath();
+        ctx.moveTo(0, 16); ctx.lineTo(12, 42); ctx.lineTo(-12, 42); ctx.closePath();
         ctx.fill();
 
-        // 턱 치아 바
         ctx.fillStyle = '#00F0FF';
         ctx.fillRect(-26, 62, 10, 24);
         ctx.fillRect(-5, 62, 10, 24);
         ctx.fillRect(16, 62, 10, 24);
-
-        // 이마 회로 라인
-        ctx.strokeStyle = '#FCEE0A';
-        ctx.lineWidth = 5;
-        ctx.beginPath();
-        ctx.moveTo(-36, -54);
-        ctx.lineTo(-12, -54);
-        ctx.lineTo(0, -40);
-        ctx.lineTo(12, -54);
-        ctx.lineTo(36, -54);
-        ctx.stroke();
         ctx.restore();
 
-        // 4. 하단 "NC2077" 배지
+        // 하단 NC2077 배지
         ctx.fillStyle = '#FCEE0A';
         ctx.beginPath();
-        ctx.moveTo(96, 336);
-        ctx.lineTo(416, 336);
-        ctx.lineTo(400, 412);
-        ctx.lineTo(80, 412);
-        ctx.closePath();
+        ctx.moveTo(96, 336); ctx.lineTo(416, 336); ctx.lineTo(400, 412); ctx.lineTo(80, 412); ctx.closePath();
         ctx.fill();
 
-        ctx.fillStyle = '#0B0C14';
+        ctx.fillStyle = '#0A0B10';
         ctx.font = '900 58px "Chakra Petch", "Arial Black", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText('NC2077', 250, 376);
 
-        // 크림슨 악센트 바
-        ctx.fillStyle = '#FF003C';
+        ctx.fillStyle = '#FF2A6D';
         ctx.fillRect(80, 426, 90, 12);
         ctx.fillStyle = '#00F0FF';
         ctx.fillRect(340, 72, 86, 10);
 
         const pngDataUrl = canvas.toDataURL('image/png');
-        window.__NC_ICON_V2__ = pngDataUrl;
+        window.__NC_ICON_V22__ = pngDataUrl;
 
         const appleIcon = document.getElementById('apple-touch-icon-link');
         const favIcon = document.getElementById('favicon-link');
         if (appleIcon) appleIcon.href = pngDataUrl;
         if (favIcon) favIcon.href = pngDataUrl;
 
-        // 동적 PWA Manifest
         const manifestObj = {
-          name: '나이트 시티 용병 터미널 v2.1',
-          short_name: 'NC 터미널',
+          name: '나이트 시티 용병 터미널 v2.2',
+          short_name: '용병 터미널',
           start_url: '.',
           display: 'standalone',
-          background_color: '#0a0a0f',
-          theme_color: '#0a0a0f',
+          background_color: '#0a0b10',
+          theme_color: '#0a0b10',
           orientation: 'portrait',
-          icons: [
-            {
-              src: pngDataUrl,
-              sizes: '512x512',
-              type: 'image/png',
-              purpose: 'any maskable'
-            }
-          ]
+          icons: [{ src: pngDataUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }]
         };
         const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
         const manifestLink = document.getElementById('manifest-link');
@@ -375,57 +297,56 @@
     })();
   </script>
 </head>
-<body class="main-bottom-pad">
+<body>
 
-  <!-- 상단 고정 헤더 (모바일 Safe Area + 데스크톱 상단 네비 통합) -->
-  <header class="sticky top-0 z-40 safe-top pb-2.5 px-4 bg-[#090a0f]/95 backdrop-blur-md border-b border-[#fcee0a]/30">
-    <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-2 h-7 bg-[#fcee0a] shadow-[0_0_10px_#fcee0a] shrink-0"></div>
+  <!-- 상단 고정 헤더 + 가로 스크롤 6탭 네비게이션 -->
+  <header class="sticky top-0 z-40 safe-top bg-[#0a0b10]/95 backdrop-blur-md border-b border-[#fcee0a]/30">
+    <div class="max-w-5xl mx-auto px-3.5 sm:px-5 pb-2 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-1.5 h-7 bg-[#fcee0a] shadow-[0_0_10px_#fcee0a] shrink-0"></div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <h1 class="font-cyber text-base sm:text-lg font-bold tracking-wider text-[#fcee0a] glow-yellow truncate">
-              NC 터미널
+            <h1 class="font-cyber text-sm sm:text-base font-bold tracking-wider text-[#fcee0a] glow-yellow truncate">
+              나이트 시티 용병 터미널
             </h1>
-            <span class="font-cyber text-[10px] font-bold px-1.5 py-0.5 bg-[#00f0ff]/15 border border-[#00f0ff]/60 text-[#00f0ff]">v2.1</span>
+            <span class="font-cyber text-[10px] font-bold px-1.5 py-0.5 bg-[#00f0ff]/15 border border-[#00f0ff]/60 text-[#00f0ff]">v2.2</span>
           </div>
-          <p class="text-[10px] text-slate-400 truncate">Cyberpunk 2077 & Phantom Liberty 2.1+</p>
+          <div class="flex items-center gap-1.5 mt-0.5">
+            <span id="header-mode-badge" class="font-cyber text-[9px] font-bold px-1.5 py-0.5 border border-slate-700 text-slate-300">WEB MODE</span>
+            <span class="text-[10px] text-slate-400 truncate">2.1+ Phantom Liberty</span>
+          </div>
         </div>
       </div>
 
-      <!-- 데스크톱 전용 상단 6탭 네비게이션 -->
-      <nav class="hidden md:flex items-center gap-1">
-        <button data-tab="build" class="nav-tab desktop-tab px-2.5 py-1.5 text-xs font-bold cursor-pointer">⚡ 빌드&특전</button>
-        <button data-tab="weapons" class="nav-tab desktop-tab px-2.5 py-1.5 text-xs font-bold cursor-pointer">⚔️ 신화무기</button>
-        <button data-tab="loadouts" class="nav-tab desktop-tab px-2.5 py-1.5 text-xs font-bold cursor-pointer">🎯 조합&파츠</button>
-        <button data-tab="vehicles" class="nav-tab desktop-tab px-2.5 py-1.5 text-xs font-bold cursor-pointer">🏎️ 탈것&엔딩</button>
-        <button data-tab="custom" class="nav-tab desktop-tab px-2.5 py-1.5 text-xs font-bold cursor-pointer">👩 여캐커스텀</button>
-        <button data-tab="memo" class="nav-tab desktop-tab px-2.5 py-1.5 text-xs font-bold cursor-pointer">📝 메모&백업</button>
-      </nav>
-
-      <!-- 아이콘/앱 상태 버튼 -->
-      <button id="open-app-modal" class="px-2.5 py-1.5 bg-[#12141e] border border-[#00f0ff]/50 hover:border-[#fcee0a] text-[#00f0ff] text-[11px] font-bold cp-clip-sm cursor-pointer shrink-0 transition">
-        아이콘/앱
+      <button id="open-app-modal" class="px-2.5 py-1.5 bg-[#12141e] border border-[#00f0ff]/60 hover:border-[#fcee0a] text-[#00f0ff] text-[11px] font-bold cp-clip-sm cursor-pointer shrink-0 transition">
+        아이콘
       </button>
     </div>
+
+    <!-- 6탭 가로 스크롤 바 -->
+    <nav class="max-w-5xl mx-auto flex overflow-x-auto no-scrollbar border-t border-slate-800/80 px-2">
+      <button data-tab="build" class="top-tab active shrink-0 px-3.5 py-2.5 text-xs font-bold cursor-pointer">⚡ 빌드 & 특전</button>
+      <button data-tab="weapons" class="top-tab shrink-0 px-3.5 py-2.5 text-xs font-bold cursor-pointer">⚔️ 신화 무기</button>
+      <button data-tab="loadouts" class="top-tab shrink-0 px-3.5 py-2.5 text-xs font-bold cursor-pointer">🎯 조합 & 파츠</button>
+      <button data-tab="custom" class="top-tab shrink-0 px-3.5 py-2.5 text-xs font-bold cursor-pointer">👩 여캐 커스텀</button>
+      <button data-tab="vehicles" class="top-tab shrink-0 px-3.5 py-2.5 text-xs font-bold cursor-pointer">🏎️ 탈것 & 엔딩</button>
+      <button data-tab="memo" class="top-tab shrink-0 px-3.5 py-2.5 text-xs font-bold cursor-pointer">📝 메모 & 백업</button>
+    </nav>
   </header>
 
-  <!-- 메인 콘텐츠 -->
   <main class="max-w-5xl mx-auto px-3.5 sm:px-5 pt-4 space-y-5">
 
     <!-- =================================================================== -->
-    <!-- TAB 1: 빌드 & 특전 (Build & Perks) -->
+    <!-- TAB 1: 빌드 & 특전 -->
     <!-- =================================================================== -->
     <section id="tab-build" class="tab-panel space-y-4">
-
-      <!-- 캐릭터 레벨 & 특성 포인트 요약 -->
       <div class="cp-card cp-clip p-4 space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div class="text-[10px] font-cyber text-[#00f0ff] tracking-widest">ATTRIBUTE PLANNER</div>
             <h2 class="text-base font-black text-white">특성 포인트 계산기</h2>
           </div>
-          <div class="flex items-center gap-3 bg-[#090a0f] border border-[#fcee0a]/45 px-3.5 py-2 cp-clip-sm">
+          <div class="flex items-center gap-3 bg-[#0a0b10] border border-[#fcee0a]/45 px-3.5 py-2 cp-clip-sm">
             <div>
               <div class="text-[10px] text-slate-400">남은 포인트</div>
               <div id="attr-remain" class="font-cyber text-2xl font-bold text-[#fcee0a] glow-yellow leading-none">0</div>
@@ -438,30 +359,27 @@
           </div>
         </div>
 
-        <!-- 레벨 조절 슬라이더 (1~60) -->
-        <div class="bg-[#090a0f]/80 border border-slate-800 p-3 cp-clip-sm space-y-2">
+        <div class="bg-[#0a0b10]/85 border border-slate-800 p-3 cp-clip-sm space-y-2">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-slate-200">캐릭터 레벨 <span class="text-[10px] text-slate-400">(본편 50 / PL 60)</span></span>
             <div class="flex items-center gap-1.5">
-              <button id="lvl-minus" class="w-7 h-7 bg-[#12141e] border border-slate-600 text-white font-bold cp-clip-sm cursor-pointer">-</button>
+              <button id="lvl-minus" class="w-8 h-8 bg-[#12141e] border border-slate-600 text-white font-bold cp-clip-sm cursor-pointer">-</button>
               <span class="font-cyber text-base font-bold text-[#fcee0a] w-12 text-center">Lv.<span id="char-level-val">60</span></span>
-              <button id="lvl-plus" class="w-7 h-7 bg-[#12141e] border border-slate-600 text-white font-bold cp-clip-sm cursor-pointer">+</button>
+              <button id="lvl-plus" class="w-8 h-8 bg-[#12141e] border border-slate-600 text-white font-bold cp-clip-sm cursor-pointer">+</button>
             </div>
           </div>
           <input type="range" id="char-level-slider" min="1" max="60" value="60" class="cp-slider" />
         </div>
 
-        <!-- 추천 빌드 프리셋 4종 -->
         <div class="space-y-1.5">
           <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold text-[#fcee0a]">⚡ 원클릭 프리셋</span>
-            <button id="reset-attrs-btn" class="text-[11px] font-bold text-[#ff003c] hover:underline cursor-pointer">스탯 초기화</button>
+            <span class="text-[11px] font-bold text-[#fcee0a]">⚡ 원클릭 빌드 프리셋</span>
+            <button id="reset-attrs-btn" class="text-[11px] font-bold text-[#ff2a6d] hover:underline cursor-pointer">스탯 초기화</button>
           </div>
           <div id="preset-buttons" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
         </div>
       </div>
 
-      <!-- 5대 특성 슬라이더 -->
       <div id="attributes-container" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
 
       <!-- 특전 포인트 총합 계산기 (Max 82pt) -->
@@ -471,7 +389,7 @@
             <div class="text-[10px] font-cyber text-[#fcee0a] tracking-widest">PERK POINT TRACKER // MAX 82PT</div>
             <h2 class="text-base font-black text-white">특전 포인트 총합 계산기</h2>
           </div>
-          <div class="bg-[#090a0f] border border-[#00f0ff]/60 px-4 py-2 cp-clip-sm text-right">
+          <div class="bg-[#0a0b10] border border-[#00f0ff]/60 px-4 py-2 cp-clip-sm text-right">
             <div class="text-[10px] text-slate-400">내 총 특전 포인트</div>
             <div class="font-cyber text-2xl font-bold text-[#00f0ff] glow-cyan leading-none">
               <span id="perk-total">59</span> <span class="text-xs text-slate-400">/ 82</span>
@@ -479,30 +397,27 @@
           </div>
         </div>
 
-        <!-- 3종 출처 요약 -->
         <div class="grid grid-cols-3 gap-2 text-center">
-          <div class="bg-[#090a0f]/80 border border-slate-800 p-2.5 cp-clip-sm">
+          <div class="bg-[#0a0b10]/85 border border-slate-800 p-2.5 cp-clip-sm">
             <div class="text-[10px] text-slate-400">레벨업 보상</div>
             <div class="font-cyber text-base font-bold text-white"><span id="perk-from-lvl">59</span><span class="text-[10px] text-slate-500">/59</span></div>
           </div>
-          <div class="bg-[#090a0f]/80 border border-slate-800 p-2.5 cp-clip-sm">
+          <div class="bg-[#0a0b10]/85 border border-slate-800 p-2.5 cp-clip-sm">
             <div class="text-[10px] text-slate-400">스킬 숙련도</div>
             <div class="font-cyber text-base font-bold text-[#fcee0a]"><span id="perk-from-skills">0</span><span class="text-[10px] text-slate-500">/10</span></div>
           </div>
-          <div class="bg-[#090a0f]/80 border border-slate-800 p-2.5 cp-clip-sm">
+          <div class="bg-[#0a0b10]/85 border border-slate-800 p-2.5 cp-clip-sm">
             <div class="text-[10px] text-slate-400">특전 샤드</div>
             <div class="font-cyber text-base font-bold text-[#00f0ff]"><span id="perk-from-shards">0</span><span class="text-[10px] text-slate-500">/13</span></div>
           </div>
         </div>
 
-        <!-- 5대 스킬 숙련도 (Lv15 / Lv35 토글) -->
         <div class="space-y-2">
-          <div class="text-xs font-bold text-white">스킬 숙련도 보너스 (각 15레벨 +1 / 35레벨 +1)</div>
+          <div class="text-xs font-bold text-white">스킬 숙련도 보너스 (각 Lv15 +1 / Lv35 +1)</div>
           <div id="skills-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2"></div>
         </div>
 
-        <!-- 특전 샤드 13개 위치 체크리스트 (접기/펼치기) -->
-        <details class="bg-[#090a0f]/85 border border-[#00f0ff]/30 cp-clip-sm group">
+        <details class="bg-[#0a0b10]/85 border border-[#00f0ff]/30 cp-clip-sm group">
           <summary class="list-none p-3 flex items-center justify-between cursor-pointer">
             <div class="flex items-center gap-2">
               <span class="text-xs font-bold text-[#00f0ff]">💎 특전 샤드 13개 위치 체크리스트</span>
@@ -517,34 +432,211 @@
       <!-- 렐릭 포인트 트래커 (0~15pt) -->
       <div class="cp-card cp-clip p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div class="text-[10px] font-cyber text-[#ff003c] tracking-widest">PHANTOM LIBERTY // RELIC TREE</div>
+          <div class="text-[10px] font-cyber text-[#ff2a6d] tracking-widest">PHANTOM LIBERTY // RELIC TREE</div>
           <h3 class="text-sm sm:text-base font-bold text-white">렐릭 포인트 트래커</h3>
-          <p class="text-[11px] text-slate-400 mt-0.5">송버드 스토리 6pt + 도그타운 밀리테크 데이터 단말기 9pt (총 15pt로 전체 마스터 가능)</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">송버드 스토리 6pt + 도그타운 밀리테크 단말기 9pt (총 15pt로 전체 마스터)</p>
         </div>
-        <div class="flex items-center gap-2 bg-[#090a0f] border border-[#ff003c]/50 px-3 py-1.5 cp-clip-sm">
+        <div class="flex items-center gap-2 bg-[#0a0b10] border border-[#ff2a6d]/50 px-3 py-1.5 cp-clip-sm">
           <button id="relic-minus" class="w-8 h-8 bg-[#12141e] border border-slate-600 text-white font-bold cp-clip-sm cursor-pointer">-</button>
-          <div class="font-cyber text-lg font-bold text-[#ff003c] w-14 text-center"><span id="relic-val">0</span> / 15</div>
+          <div class="font-cyber text-lg font-bold text-[#ff2a6d] w-14 text-center"><span id="relic-val">0</span> / 15</div>
           <button id="relic-plus" class="w-8 h-8 bg-[#12141e] border border-slate-600 text-white font-bold cp-clip-sm cursor-pointer">+</button>
         </div>
       </div>
-
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 5: 여캐 커스텀 (Female V Vanilla Presets) -->
+    <!-- TAB 2: 신화 무기 (48종 전체 & 벽걸이 30종) -->
     <!-- =================================================================== -->
-    <section id="tab-custom" class="tab-panel hidden space-y-4">
-      <!-- 상단 헤더 & 4종 스타일 선택 -->
+    <section id="tab-weapons" class="tab-panel hidden space-y-4">
+      <div class="cp-card cp-clip p-4 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] font-cyber text-[#00f0ff] tracking-widest">ICONIC ARSENAL // 48 WEAPONS</div>
+            <h2 class="text-base font-black text-white">신화 무기 수집 트래커</h2>
+          </div>
+          <span class="text-[11px] text-slate-400">터치하여 획득 여부 체크</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-[#0a0b10]/85 border border-[#00f0ff]/30 p-3 cp-clip-sm space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-white">전체 신화 무기</span>
+              <span class="font-cyber font-bold text-[#00f0ff]"><span id="w-total-count">0 / 48</span> (<span id="w-total-pct">0%</span>)</span>
+            </div>
+            <div class="w-full h-2 bg-slate-800 overflow-hidden">
+              <div id="w-total-bar" class="h-full bg-[#00f0ff] transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="bg-[#0a0b10]/85 border border-[#fcee0a]/35 p-3 cp-clip-sm space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-white">아파트 보관함 벽걸이</span>
+              <span class="font-cyber font-bold text-[#fcee0a]"><span id="w-wall-count">0 / 30</span> (<span id="w-wall-pct">0%</span>)</span>
+            </div>
+            <div class="w-full h-2 bg-slate-800 overflow-hidden">
+              <div id="w-wall-bar" class="h-full bg-[#fcee0a] transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <input
+          type="search"
+          id="weapon-search"
+          placeholder="무기 이름, 종류, 획득처 검색 (예: 사토리, 뱌코, 암시장, 와카코...)"
+          class="w-full bg-[#0a0b10] border border-[#00f0ff]/35 focus:border-[#fcee0a] outline-none px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 cp-clip-sm"
+        />
+      </div>
+
+      <!-- 카테고리 필터 칩 -->
+      <div id="weapon-filters" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+        <button data-wf="전체" class="wf-chip shrink-0 px-3 py-1.5 text-xs font-bold border cp-clip-sm cursor-pointer">전체</button>
+        <button data-wf="벽걸이" class="wf-chip shrink-0 px-3 py-1.5 text-xs font-bold border cp-clip-sm cursor-pointer">벽걸이(30)</button>
+        <button data-wf="권총/리볼버" class="wf-chip shrink-0 px-3 py-1.5 text-xs font-bold border cp-clip-sm cursor-pointer">권총/리볼버</button>
+        <button data-wf="샷건/SMG" class="wf-chip shrink-0 px-3 py-1.5 text-xs font-bold border cp-clip-sm cursor-pointer">샷건/SMG</button>
+        <button data-wf="라이플/저격" class="wf-chip shrink-0 px-3 py-1.5 text-xs font-bold border cp-clip-sm cursor-pointer">라이플/저격</button>
+        <button data-wf="근접/투척" class="wf-chip shrink-0 px-3 py-1.5 text-xs font-bold border cp-clip-sm cursor-pointer">근접/투척</button>
+        <button data-wf="놓침주의" class="wf-chip shrink-0 px-3 py-1.5 text-xs font-bold border cp-clip-sm cursor-pointer">⚠️ 놓침주의</button>
+        <button data-wf="팬텀리버티" class="wf-chip shrink-0 px-3 py-1.5 text-xs font-bold border cp-clip-sm cursor-pointer">팬텀리버티</button>
+      </div>
+
+      <div id="weapons-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: 조합 & 파츠 -->
+    <!-- =================================================================== -->
+    <section id="tab-loadouts" class="tab-panel hidden space-y-5">
+      <div class="space-y-2.5">
+        <div class="flex items-center gap-2">
+          <span class="w-1.5 h-4 bg-[#fcee0a]"></span>
+          <h2 class="text-sm sm:text-base font-black text-white">추천 엔드게임 무기 조합 & OS 시너지</h2>
+        </div>
+
+        <details class="cp-card cp-clip-sm group" open>
+          <summary class="list-none p-3.5 flex items-center justify-between cursor-pointer">
+            <div>
+              <div class="text-[10px] font-cyber text-[#fcee0a]">COMBO 01 // GUNSLINGER</div>
+              <div class="text-sm font-bold text-white">건슬링어 (권총·리볼버 헤드샷)</div>
+            </div>
+            <span class="text-xs text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <div class="px-3.5 pb-3.5 pt-2 border-t border-slate-800 space-y-2 text-xs">
+            <p class="text-slate-200"><strong class="text-[#fcee0a]">추천 무기:</strong> 허 마제스티 / 프라이드(은신) + 말로리안 3516 / 로스코(중거리) + 콤라드의 망치(폭딜)</p>
+            <p class="text-slate-300"><strong class="text-[#00f0ff]">추천 OS & 사이버웨어:</strong> 밀리테크 아포지 산데비스탄 + 케렌지코프 + 액슨(Axolotl) + 임무블 포스</p>
+          </div>
+        </details>
+
+        <details class="cp-card cp-clip-sm group">
+          <summary class="list-none p-3.5 flex items-center justify-between cursor-pointer">
+            <div>
+              <div class="text-[10px] font-cyber text-[#00f0ff]">COMBO 02 // CYBER NINJA</div>
+              <div class="text-sm font-bold text-white">카타나 + 투척 단검 닌자</div>
+            </div>
+            <span class="text-xs text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <div class="px-3.5 pb-3.5 pt-2 border-t border-slate-800 space-y-2 text-xs">
+            <p class="text-slate-200"><strong class="text-[#fcee0a]">추천 무기:</strong> 뱌코(처치 시 공속 폭발) + 에라타(화상 확정 치명) + 헤드헌터 / 아가우(투척)</p>
+            <p class="text-slate-300"><strong class="text-[#00f0ff]">추천 OS & 사이버웨어:</strong> 아포지 산데비스탄 + 미크로로터(근접 공속) + 액슨 + 강화 힘줄(이중 점프)</p>
+          </div>
+        </details>
+
+        <details class="cp-card cp-clip-sm group">
+          <summary class="list-none p-3.5 flex items-center justify-between cursor-pointer">
+            <div>
+              <div class="text-[10px] font-cyber text-[#a855f7]">COMBO 03 // NETRUNNER</div>
+              <div class="text-sm font-bold text-white">스마트/테크 오버클럭 넷러너</div>
+            </div>
+            <span class="text-xs text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <div class="px-3.5 pb-3.5 pt-2 border-t border-slate-800 space-y-2 text-xs">
+            <p class="text-slate-200"><strong class="text-[#fcee0a]">추천 무기:</strong> 잉롱(EMP 스마트 SMG) + 에레부스(블랙월 SMG) + 겐지로(스마트 권총)</p>
+            <p class="text-slate-300"><strong class="text-[#00f0ff]">추천 OS & 사이버웨어:</strong> 테트라트로닉 리플러 Mk.5 또는 넷워치 넷드라이버 Mk.1 + 생체 모니터 + 혈액 펌프</p>
+          </div>
+        </details>
+
+        <details class="cp-card cp-clip-sm group">
+          <summary class="list-none p-3.5 flex items-center justify-between cursor-pointer">
+            <div>
+              <div class="text-[10px] font-cyber text-[#ff2a6d]">COMBO 04 // SOLO TANK</div>
+              <div class="text-sm font-bold text-white">샷건 / LMG 솔로 탱커</div>
+            </div>
+            <span class="text-xs text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <div class="px-3.5 pb-3.5 pt-2 border-t border-slate-800 space-y-2 text-xs">
+            <p class="text-slate-200"><strong class="text-[#fcee0a]">추천 무기:</strong> 거츠 / 데저터 / 오더(샷건) + 돌파(벽 관통 테크 저격) + 고릴라 암즈</p>
+            <p class="text-slate-300"><strong class="text-[#00f0ff]">추천 OS & 사이버웨어:</strong> 크롬 컴프레서(용량 극대화) 또는 밀리테크 버서크 + 키틴(초고방어)</p>
+          </div>
+        </details>
+      </div>
+
+      <!-- 종결 부착물 & 키메라 코어 4종 -->
+      <div class="cp-card-yellow cp-clip p-4 space-y-3">
+        <div>
+          <div class="text-[10px] font-cyber text-[#fcee0a] tracking-widest">ENDGAME ATTACHMENTS & CHIMERA MODS</div>
+          <h2 class="text-sm sm:text-base font-black text-white">종결 부착물 & 키메라 코어 신화 개조 부품</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div class="bg-[#0a0b10]/90 border border-[#fcee0a]/35 p-3 cp-clip-sm space-y-1">
+            <div class="text-[#fcee0a] font-bold">🔇 1티어 소음기</div>
+            <p class="text-white font-bold">XC-10 체투스 (Cetus)</p>
+            <p class="text-slate-400">5티어 장착 시 은신 사격 확정 치명타 + 데미지 페널티 최소화.</p>
+          </div>
+          <div class="bg-[#0a0b10]/90 border border-[#00f0ff]/35 p-3 cp-clip-sm space-y-1">
+            <div class="text-[#00f0ff] font-bold">🎯 1티어 조준경</div>
+            <p class="text-white font-bold">카네츠구 (Kanetsugu) / 핸도 (Handyman)</p>
+            <p class="text-slate-400">권총·리볼버 시야가 가장 깔끔한 레드닷 조준경.</p>
+          </div>
+        </div>
+
+        <div class="bg-[#0a0b10]/90 border border-[#ff2a6d]/40 p-3 cp-clip-sm space-y-1.5 text-xs">
+          <div class="text-[#ff2a6d] font-bold">⚙️ 키메라 코어 신화 개조 부품 4종 (1회차당 1개 제작)</div>
+          <ul class="space-y-1 text-slate-300">
+            <li>• <strong class="text-white">파이어크래커 (Firecracker):</strong> 파워 무기에 폭발탄 부여 (샷건·돌격소총 강추)</li>
+            <li>• <strong class="text-white">월펀처 (Wallpuncher):</strong> 테크 무기 방어구 관통 + 200% 풀차지 (테크 빌드 종결)</li>
+            <li>• <strong class="text-white">스위스 치즈 (Severance):</strong> 근접 무기 처형 및 절단 확률 대폭 상승</li>
+            <li>• <strong class="text-white">해커 오버로드 (Hackatomy):</strong> 스마트 무기 사격 시 적에게 랜덤 퀵핵 업로드</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 2.0+ 실전 스탯 의상 -->
       <div class="cp-card cp-clip p-4 space-y-3">
         <div>
-          <div class="text-[10px] font-cyber text-[#00f0ff] tracking-widest">FEMALE V // VANILLA PRESETS (NO MODS)</div>
+          <div class="text-[10px] font-cyber text-[#00f0ff] tracking-widest">2.0+ STAT CLOTHING & WARDROBE</div>
+          <h2 class="text-sm sm:text-base font-black text-white">2.0+ 실전 스탯 의상 4부위 & 옷장 팁</h2>
+          <p class="text-xs text-slate-300 mt-1">실제 장비창에는 스탯이 붙은 아래 4부위만 착용하고, 겉모습은 아파트 <strong class="text-[#fcee0a]">옷장(Wardrobe)</strong>에서 원하는 룩으로 덮어쓰세요!</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+          <div class="bg-[#0a0b10] border border-slate-800 p-2.5 cp-clip-sm flex justify-between">
+            <span><strong class="text-white">외투:</strong> 방탄조끼</span><span class="font-cyber text-[#fcee0a] font-bold">방어력 +25</span>
+          </div>
+          <div class="bg-[#0a0b10] border border-slate-800 p-2.5 cp-clip-sm flex justify-between">
+            <span><strong class="text-white">내의:</strong> 넷러너 슈트</span><span class="font-cyber text-[#00f0ff] font-bold">퀵핵 저항</span>
+          </div>
+          <div class="bg-[#0a0b10] border border-slate-800 p-2.5 cp-clip-sm flex justify-between">
+            <span><strong class="text-white">머리:</strong> 전술 헬멧</span><span class="font-cyber text-[#fcee0a] font-bold">근접 저항 +7%</span>
+          </div>
+          <div class="bg-[#0a0b10] border border-slate-800 p-2.5 cp-clip-sm flex justify-between">
+            <span><strong class="text-white">얼굴:</strong> 바이저 / 고글</span><span class="font-cyber text-[#00f0ff] font-bold">줌 / 가시성</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: 여캐 커스텀 (바닐라 순정 4종) -->
+    <!-- =================================================================== -->
+    <section id="tab-custom" class="tab-panel hidden space-y-4">
+      <div class="cp-card cp-clip p-4 space-y-3">
+        <div>
+          <div class="text-[10px] font-cyber text-[#00f0ff] tracking-widest">FEMALE V // VANILLA PRESETS</div>
           <h2 class="text-base font-black text-white">여캐 바닐라 커스텀 프리셋 4종</h2>
-          <p class="text-[11px] text-slate-400 mt-0.5">모드 없는 순정(콘솔·PC 바닐라) 기준, 인게임 조명에서 가장 예쁘게 나오는 검증 조합입니다.</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">모드 없는 순정 환경에서 인게임 조명에도 무너지지 않는 검증 조합입니다.</p>
         </div>
         <div id="custom-preset-tabs" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
       </div>
 
-      <!-- 선택된 프리셋 슬라이더 체크리스트 -->
       <div class="cp-card-yellow cp-clip p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -553,444 +645,160 @@
             <p id="custom-preset-desc" class="text-[11px] text-slate-300 mt-0.5"></p>
           </div>
           <div class="flex items-center gap-2">
-            <span id="custom-check-count" class="font-cyber text-xs font-bold px-2 py-1 bg-[#090a0f] border border-[#00f0ff]/50 text-[#00f0ff] cp-clip-sm">0 / 14</span>
-            <button id="reset-custom-checks" class="px-2.5 py-1 bg-[#090a0f] border border-[#ff003c]/60 text-[#ff003c] text-[11px] font-bold cp-clip-sm cursor-pointer">체크 초기화</button>
+            <span id="custom-check-count" class="font-cyber text-xs font-bold px-2 py-1 bg-[#0a0b10] border border-[#00f0ff]/50 text-[#00f0ff] cp-clip-sm">0 / 13</span>
+            <button id="reset-custom-checks" class="px-2.5 py-1 bg-[#0a0b10] border border-[#ff2a6d]/60 text-[#ff2a6d] text-[11px] font-bold cp-clip-sm cursor-pointer">체크 초기화</button>
           </div>
         </div>
-        <p class="text-[11px] text-slate-400">게임에서 슬라이더를 맞추며 각 항목을 터치해 체크해 두세요.</p>
         <div id="custom-sliders-list" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
       </div>
 
-      <!-- 내 커스텀 수치 기록장 (접기/펼치기 + 자동 저장) -->
-      <details class="cp-card cp-clip group">
-        <summary class="list-none p-4 flex items-center justify-between cursor-pointer">
-          <div>
-            <div class="text-[10px] font-cyber text-[#00f0ff] tracking-widest">MY CUSTOM V // AUTO-SAVED</div>
-            <h3 class="text-sm sm:text-base font-black text-white">✍️ 내 커스텀 수치 기록장</h3>
-          </div>
-          <span class="text-xs text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-        </summary>
-        <div class="px-4 pb-4 pt-2 border-t border-slate-800 space-y-3">
-          <p class="text-[11px] text-slate-400">직접 미세 조정한 내 최종 V 수치를 적어두면 다음 회차나 리퍼닥 성형 때 바로 참고할 수 있습니다.</p>
-          <div id="my-custom-v-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+      <div class="cp-card cp-clip p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-black text-white">✍️ 내 커스텀 수치 기록장</h3>
+          <span class="text-[10px] font-cyber text-[#00f0ff]">자동 저장</span>
         </div>
-      </details>
+        <textarea
+          id="my-custom-notes"
+          rows="4"
+          placeholder="직접 미세 조정한 내 최종 V 수치(예: 눈 21, 립 01 글로시 등)를 자유롭게 기록해 두세요."
+          class="w-full bg-[#0a0b10] border border-slate-700 focus:border-[#fcee0a] outline-none p-3 text-xs text-slate-100 placeholder-slate-500 cp-clip-sm"
+        ></textarea>
+      </div>
 
-      <!-- 바닐라 커스텀 실전 팁 3가지 -->
-      <div class="cp-card-red cp-clip p-4 space-y-2.5 text-xs">
-        <div class="text-[10px] font-cyber text-[#ff003c] tracking-widest">VANILLA CUSTOMIZATION TIPS</div>
-        <h3 class="text-sm font-black text-white">실패 안 하는 바닐라 커스텀 실전 팁</h3>
+      <div class="cp-card-crimson cp-clip p-4 space-y-2 text-xs">
+        <h3 class="text-sm font-black text-white">💡 바닐라 커스텀 실전 팁 3가지</h3>
         <ul class="space-y-1.5 text-slate-200 leading-relaxed">
-          <li>💡 <strong class="text-[#fcee0a]">연두빛 조명 함정 주의:</strong> 커스텀 창은 녹색 조명이 강해 화장이 연해 보입니다. <em>"약간 심심한가?"</em> 싶을 정도로 덜어내야 실제 인게임·포토 모드에서 가장 예쁩니다.</li>
-          <li>🪞 <strong class="text-[#00f0ff]">무료 성형 & 고정 항목:</strong> <strong>체형·목소리(성별)</strong>만 처음에 고정됩니다. 눈·코·입·턱은 리퍼닥에서, 헤어·화장은 아파트 거울에서 언제든 무료로 수정 가능합니다.</li>
-          <li>💕 <strong class="text-[#ff003c]">여캐 2회차 전용 루트:</strong> 여성 체형 + 여성 목소리 선택 시 <strong>주디 알바레즈 로맨스</strong>가 열리며, 주디 라인 완료 후 신화 샷건 <strong>'목스(Mox)'</strong>를 획득할 수 있습니다.</li>
+          <li>• <strong class="text-[#fcee0a]">연두빛 조명 함정:</strong> 커스텀 창은 녹색 조명이 강해 화장이 연해 보입니다. 살짝 심심할 정도로 덜어내야 실제 인게임·포토 모드에서 가장 예쁩니다.</li>
+          <li>• <strong class="text-[#00f0ff]">무료 재성형:</strong> 얼굴 윤곽(눈·코·입·턱)은 <strong>리퍼닥</strong>에서, 헤어·화장은 <strong>아파트 거울</strong>에서 언제든 무료로 바꿀 수 있습니다.</li>
+          <li>• <strong class="text-[#ff2a6d]">체형·목소리 고정 & 주디 로맨스:</strong> 성별(체형·목소리)만 처음에 고정됩니다. 여성 체형+목소리 선택 시 <strong>주디 로맨스</strong>와 신화 샷건 '목스' 루트가 열립니다.</li>
         </ul>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 6: 메모 & 백업 (Memo & Backup) -->
-    <!-- =================================================================== -->
-    <section id="tab-memo" class="tab-panel hidden space-y-4">
-      <!-- 용병 퀵 메모장 -->
-      <div class="cp-card cp-clip p-4 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <div>
-            <div class="text-[10px] font-cyber text-[#fcee0a] tracking-widest">MERC QUICK NOTES</div>
-            <h2 class="text-base font-black text-white">용병 퀵 메모장</h2>
-          </div>
-          <div class="flex items-center gap-2">
-            <span id="memo-char-count" class="text-[10px] font-cyber text-slate-400">0자</span>
-            <span id="memo-status" class="text-[10px] font-cyber text-[#00f0ff]">자동 저장 활성화</span>
-          </div>
-        </div>
-
-        <!-- 검색창 -->
-        <input
-          type="search"
-          id="weapon-search"
-          placeholder="무기 이름, 획득처, 퀘스트 검색 (예: 사토리, 폐하, 암시장, 와카코...)"
-          class="w-full bg-[#090a0f] border border-[#00f0ff]/35 focus:border-[#fcee0a] outline-none px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 cp-clip-sm"
-        />
-      </div>
-
-      <!-- 카테고리 필터 칩 -->
-      <div id="weapon-filters" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
-        <button data-wf="all" class="wf-chip shrink-0 px-3 py-1.5 text-xs font-bold border cp-clip-sm cursor-pointer">전체</button>
-        <button data-wf="wall" class="wf-chip shrink-0 px-3 py-1.5 text-xs font-bold border cp-clip-sm cursor-pointer">벽걸이(30)</button>
-        <button data-wf="pistol" class="wf-chip shrink-0 px-3 py-1.5 text-xs font-bold border cp-clip-sm cursor-pointer">권총·리볼버</button>
-        <button data-wf="melee" class="wf-chip shrink-0 px-3 py-1.5 text-xs font-bold border cp-clip-sm cursor-pointer">근접</button>
-        <button data-wf="rifle" class="wf-chip shrink-0 px-3 py-1.5 text-xs font-bold border cp-clip-sm cursor-pointer">소총·SMG</button>
-        <button data-wf="heavy" class="wf-chip shrink-0 px-3 py-1.5 text-xs font-bold border cp-clip-sm cursor-pointer">샷건·저격</button>
-        <button data-wf="pl" class="wf-chip shrink-0 px-3 py-1.5 text-xs font-bold border cp-clip-sm cursor-pointer">팬텀 리버티</button>
-        <button data-wf="missable" class="wf-chip shrink-0 px-3 py-1.5 text-xs font-bold border cp-clip-sm cursor-pointer">⚠️ 놓침주의</button>
-        <button data-wf="uncollected" class="wf-chip shrink-0 px-3 py-1.5 text-xs font-bold border cp-clip-sm cursor-pointer">미획득</button>
-      </div>
-
-      <!-- 무기 목록 그리드 -->
-      <div id="weapons-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- TAB 3: 조합 & 파츠 (Loadouts & Gear) -->
-    <!-- =================================================================== -->
-    <section id="tab-loadouts" class="tab-panel hidden space-y-5">
-
-      <!-- Section A: 추천 무기 조합 & 빌드 시너지 -->
-      <div class="space-y-2.5">
-        <div class="flex items-center gap-2">
-          <span class="w-1.5 h-4 bg-[#fcee0a]"></span>
-          <h2 class="text-sm sm:text-base font-black text-white">추천 무기 조합 & 빌드 시너지</h2>
-        </div>
-
-        <div class="space-y-2.5">
-          <!-- 1. 건슬링어 -->
-          <details class="cp-card cp-clip-sm group" open>
-            <summary class="list-none p-3.5 flex items-center justify-between cursor-pointer">
-              <div>
-                <div class="text-[10px] font-cyber text-[#fcee0a]">LOADOUT 01 // GUNSLINGER</div>
-                <div class="text-sm font-bold text-white">건슬링어 (권총·리볼버 3슬롯 스왑)</div>
-              </div>
-              <span class="text-xs text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-            </summary>
-            <div class="px-3.5 pb-3.5 pt-2 border-t border-slate-800 space-y-2 text-xs">
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <div class="bg-[#090a0f] border border-slate-800 p-2.5 cp-clip-sm">
-                  <div class="text-[10px] text-[#00f0ff] font-bold">1슬롯 · 은신 암살</div>
-                  <div class="text-white font-bold mt-0.5">폐하 / 데스 앤 텍시스 / 프라이드</div>
-                </div>
-                <div class="bg-[#090a0f] border border-slate-800 p-2.5 cp-clip-sm">
-                  <div class="text-[10px] text-[#fcee0a] font-bold">2슬롯 · 중거리 폭딜</div>
-                  <div class="text-white font-bold mt-0.5">말로리안 3516 / 흰머리수리 / 콩고</div>
-                </div>
-                <div class="bg-[#090a0f] border border-slate-800 p-2.5 cp-clip-sm">
-                  <div class="text-[10px] text-[#ff003c] font-bold">3슬롯 · 광역·보스</div>
-                  <div class="text-white font-bold mt-0.5">만치넬라 / 코메레이드 해머</div>
-                </div>
-              </div>
-              <p class="text-slate-300 leading-relaxed"><strong class="text-[#00f0ff]">핵심 사이버웨어:</strong> 아포지 산데비스탄, 케렌지코프, 액슨(Axolotl), 임무블 포스(반동 억제) / 마이크로그립</p>
-            </div>
-          </details>
-
-          <!-- 2. 산데비스탄 카타나 닌자 -->
-          <details class="cp-card cp-clip-sm group">
-            <summary class="list-none p-3.5 flex items-center justify-between cursor-pointer">
-              <div>
-                <div class="text-[10px] font-cyber text-[#00f0ff]">LOADOUT 02 // CYBER NINJA</div>
-                <div class="text-sm font-bold text-white">산데비스탄 카타나 닌자</div>
-              </div>
-              <span class="text-xs text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-            </summary>
-            <div class="px-3.5 pb-3.5 pt-2 border-t border-slate-800 space-y-2 text-xs">
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <div class="bg-[#090a0f] border border-slate-800 p-2.5 cp-clip-sm">
-                  <div class="text-[10px] text-[#00f0ff] font-bold">주력 · 고속 섬멸</div>
-                  <div class="text-white font-bold mt-0.5">뱌코 (처치 시 공속 폭발)</div>
-                </div>
-                <div class="bg-[#090a0f] border border-slate-800 p-2.5 cp-clip-sm">
-                  <div class="text-[10px] text-[#fcee0a] font-bold">보스 · 화상 치명</div>
-                  <div class="text-white font-bold mt-0.5">에라타 (화상 적 확정 치명)</div>
-                </div>
-                <div class="bg-[#090a0f] border border-slate-800 p-2.5 cp-clip-sm">
-                  <div class="text-[10px] text-[#ff003c] font-bold">원거리 · 은신 투척</div>
-                  <div class="text-white font-bold mt-0.5">헤드헌터 / 블루 팡 / 네한</div>
-                </div>
-              </div>
-              <p class="text-slate-300 leading-relaxed"><strong class="text-[#00f0ff]">핵심 사이버웨어:</strong> 밀리테크 아포지 산데비스탄, 미크로로터(근접 공속), 액슨(처치 시 쿨감), 강화 힘줄(이중 점프)</p>
-            </div>
-          </details>
-
-          <!-- 3. 넷러너 -->
-          <details class="cp-card cp-clip-sm group">
-            <summary class="list-none p-3.5 flex items-center justify-between cursor-pointer">
-              <div>
-                <div class="text-[10px] font-cyber text-[#a855f7]">LOADOUT 03 // OVERCLOCK NETRUNNER</div>
-                <div class="text-sm font-bold text-white">넷러너 (오버클럭 + 스마트/블랙월)</div>
-              </div>
-              <span class="text-xs text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-            </summary>
-            <div class="px-3.5 pb-3.5 pt-2 border-t border-slate-800 space-y-2 text-xs">
-              <p class="text-slate-200"><strong class="text-[#fcee0a]">추천 무기:</strong> 잉롱(EMP 스마트 SMG) / 에레부스(블랙월 즉사 SMG)</p>
-              <p class="text-slate-200"><strong class="text-[#00f0ff]">운영체제:</strong> 테트라트로닉 리플러 Mk.5 또는 밀리테크 칸토 Mk.6(블랙월 퀵핵)</p>
-              <p class="text-slate-300"><strong class="text-[#ff003c]">필수 퀵핵 콤보:</strong> 사이버웨어 오작동 → 단락(합선) / 시냅스 과열 (생체 모니터 + 혈액 펌프로 오버클럭 체력 자동 유지)</p>
-            </div>
-          </details>
-
-          <!-- 4. 테크 볼트 & 파워 샷건 솔로 -->
-          <details class="cp-card cp-clip-sm group">
-            <summary class="list-none p-3.5 flex items-center justify-between cursor-pointer">
-              <div>
-                <div class="text-[10px] font-cyber text-[#ff003c]">LOADOUT 04 // TECH & SHOTGUN SOLO</div>
-                <div class="text-sm font-bold text-white">테크 볼트 & 파워 샷건 솔로</div>
-              </div>
-              <span class="text-xs text-slate-400 group-open:rotate-180 transition-transform">▼</span>
-            </summary>
-            <div class="px-3.5 pb-3.5 pt-2 border-t border-slate-800 space-y-2 text-xs">
-              <p class="text-slate-200"><strong class="text-[#fcee0a]">추천 무기:</strong> 거츠 / 주권 / 오더(샷건) + 라이주 / 브레이크스루(벽 관통 테크)</p>
-              <p class="text-slate-300"><strong class="text-[#00f0ff]">핵심 사이버웨어:</strong> 크롬 컴프레서(사이버웨어 용량 극대화) 또는 밀리테크 버서크, 키틴(초고방어), 고릴라 암즈</p>
-            </div>
-          </details>
-        </div>
-      </div>
-
-      <!-- Section B: 종결 부착물 치트시트 -->
-      <div class="cp-card-yellow cp-clip p-4 space-y-3">
-        <div>
-          <div class="text-[10px] font-cyber text-[#fcee0a] tracking-widest">BEST-IN-SLOT ATTACHMENTS</div>
-          <h2 class="text-sm sm:text-base font-black text-white">종결 부착물 (스코프 · 소음기 · 모드)</h2>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-          <div class="bg-[#090a0f]/90 border border-[#fcee0a]/35 p-3 cp-clip-sm space-y-1">
-            <div class="text-[#fcee0a] font-bold">🔇 소음기 1티어</div>
-            <p class="text-white font-bold">XC-10 체투스 (Cetus)</p>
-            <p class="text-slate-400">5티어 시 은신 확정 치명타 + 데미지 페널티 최소화 (필수 파밍). 차선: <strong class="text-slate-200">XC-10 스틱스</strong>.</p>
-          </div>
-          <div class="bg-[#090a0f]/90 border border-[#00f0ff]/35 p-3 cp-clip-sm space-y-1">
-            <div class="text-[#00f0ff] font-bold">🔥 비은신 총구 브레이크</div>
-            <p class="text-white font-bold">RC-7 아스왕 / RC-7 스트리고이</p>
-            <p class="text-slate-400">강력한 반동 억제 + 방어구 관통 및 치명타 시너지로 정면 교전 최강.</p>
-          </div>
-          <div class="bg-[#090a0f]/90 border border-slate-700 p-3 cp-clip-sm space-y-1">
-            <div class="text-white font-bold">🎯 인기 스코프</div>
-            <p class="text-slate-300"><strong class="text-[#fcee0a]">권총·리볼버:</strong> 카네츠구(가장 깔끔한 레드닷), 핸디맨, CQO 칸-원</p>
-            <p class="text-slate-300"><strong class="text-[#00f0ff]">저격·정밀:</strong> 가키(Gaki), JUE</p>
-          </div>
-          <div class="bg-[#090a0f]/90 border border-[#ff003c]/40 p-3 cp-clip-sm space-y-1">
-            <div class="text-[#ff003c] font-bold">⚙️ 핵심 무기 모드 (키메라 코어)</div>
-            <p class="text-slate-300"><strong class="text-white">파이어크래커:</strong> 파워 무기 폭발탄 부여</p>
-            <p class="text-slate-300"><strong class="text-white">월펀처:</strong> 테크 무기 100% 관통 + 풀차지</p>
-            <p class="text-slate-400">일반 추천: 스위스 치즈(방관), 팩스(비살상)</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Section C: 2.0+ 실전 스탯 의상 & 옷장 팁 -->
-      <div class="cp-card cp-clip p-4 space-y-3">
-        <div>
-          <div class="text-[10px] font-cyber text-[#00f0ff] tracking-widest">2.0+ ARMOR & WARDROBE SYSTEM</div>
-          <h2 class="text-sm sm:text-base font-black text-white">2.0+ 실전 스탯 의상 & 옷장(룩변) 팁</h2>
-          <p class="text-xs text-slate-300 mt-1 leading-relaxed">
-            2.0 패치 이후 방어력은 대부분 <strong class="text-[#fcee0a]">사이버웨어</strong>에서 나옵니다. 실제 장비창에는 아래 <strong class="text-[#00f0ff]">스탯이 붙은 4부위</strong>만 착용하고, 겉모습은 아파트 <strong class="text-white">옷장(Wardrobe)</strong>에서 원하는 룩으로 덮어쓰세요!
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-          <div class="bg-[#090a0f] border border-slate-800 p-2.5 cp-clip-sm flex items-center justify-between">
-            <div>
-              <div class="text-slate-400 text-[10px]">상의 아우터</div>
-              <div class="font-bold text-white">방탄조끼 (아라사카/NCPD 등)</div>
-            </div>
-            <span class="font-cyber text-[#fcee0a] font-bold">방어력 +25</span>
-          </div>
-          <div class="bg-[#090a0f] border border-slate-800 p-2.5 cp-clip-sm flex items-center justify-between">
-            <div>
-              <div class="text-slate-400 text-[10px]">상의 이너</div>
-              <div class="font-bold text-white">넷러너 슈트</div>
-            </div>
-            <span class="font-cyber text-[#00f0ff] font-bold">퀵핵 저항</span>
-          </div>
-          <div class="bg-[#090a0f] border border-slate-800 p-2.5 cp-clip-sm flex items-center justify-between">
-            <div>
-              <div class="text-slate-400 text-[10px]">머리</div>
-              <div class="font-bold text-white">전술 헬멧 / 방독면</div>
-            </div>
-            <span class="font-cyber text-[#fcee0a] font-bold">근접 저항 +7%</span>
-          </div>
-          <div class="bg-[#090a0f] border border-slate-800 p-2.5 cp-clip-sm flex items-center justify-between">
-            <div>
-              <div class="text-slate-400 text-[10px]">얼굴</div>
-              <div class="font-bold text-white">전술 바이저 / 테크 고글</div>
-            </div>
-            <span class="font-cyber text-[#00f0ff] font-bold">줌 / 퀵핵 속도</span>
-          </div>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- TAB 4: 탈것 & 엔딩 (Vehicles & Endings) -->
+    <!-- TAB 5: 탈것 & 엔딩 -->
     <!-- =================================================================== -->
     <section id="tab-vehicles" class="tab-panel hidden space-y-5">
-
-      <!-- Section A: 무료 히든 탈것 체크리스트 (10종) -->
       <div class="space-y-3">
         <div class="cp-card cp-clip p-4 flex items-center justify-between gap-3">
           <div>
             <div class="text-[10px] font-cyber text-[#00f0ff] tracking-widest">FREE HIDDEN GARAGE</div>
             <h2 class="text-base font-black text-white">무료 히든 탈것 체크리스트 (10종)</h2>
           </div>
-          <div class="text-right">
-            <span id="veh-count" class="font-cyber text-xl font-bold text-[#fcee0a]">0 / 10</span>
-          </div>
+          <span id="veh-count" class="font-cyber text-xl font-bold text-[#fcee0a]">0 / 10</span>
         </div>
         <div id="vehicles-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
       </div>
 
-      <!-- Section B: 히든 엔딩 유정 대사 체크리스트 -->
-      <div class="cp-card-red cp-clip p-4 space-y-3">
+      <!-- 히든 엔딩 체크리스트 -->
+      <div class="cp-card-crimson cp-clip p-4 space-y-3">
         <div>
-          <span class="inline-block text-[10px] font-cyber font-bold px-2 py-0.5 bg-[#ff003c] text-white mb-1">SECRET ENDING // DON'T FEAR THE REAPER</span>
-          <h2 class="text-base sm:text-lg font-black text-white glow-red">히든 엔딩 ('사신은 두렵지 않아') 필수 대사</h2>
-          <p class="text-xs text-slate-300 mt-1">보조 임무 <strong class="text-[#fcee0a]">'치핑 인 (Chippin' In)'</strong> 유전 지대에서 조니에게 아래 3개 대사를 순서대로 선택하세요.</p>
+          <span class="inline-block text-[10px] font-cyber font-bold px-2 py-0.5 bg-[#ff2a6d] text-white mb-1">SECRET ENDING // DON'T FEAR THE REAPER</span>
+          <h2 class="text-base font-black text-white glow-crimson">히든 엔딩 ('사신을 두려워 마라') 유정 필수 대사</h2>
+          <p class="text-xs text-slate-300 mt-1">보조 임무 <strong class="text-[#fcee0a]">'치핑 인(Chippin' In)'</strong> 유정 대화에서 아래 3가지를 순서대로 선택하세요.</p>
         </div>
-
         <div id="secret-dialogue-container" class="grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
-
-        <div class="bg-[#090a0f]/90 border border-[#fcee0a]/45 p-3 cp-clip-sm text-xs text-slate-200 leading-relaxed">
-          ⏱️ <strong class="text-[#fcee0a]">녹턴 Op55N1 옥상 5분 대기 팁:</strong> 최종 선택지 화면에서 아무것도 고르지 말고 조니를 바라본 채 <strong class="text-[#00f0ff]">약 5분간 대기</strong>하면 아라사카 타워 단독 돌입 제안이 뜹니다.
+        <div class="bg-[#0a0b10]/90 border border-[#fcee0a]/45 p-3 cp-clip-sm text-xs text-slate-200">
+          ⏱️ <strong class="text-[#fcee0a]">녹턴 Op55N1 옥상 5분 대기:</strong> 최종 선택지 화면에서 아무것도 고르지 않고 조니를 바라보며 약 5분 대기하면 단독 돌입 루트가 해금됩니다.
         </div>
       </div>
 
-      <!-- 팬텀 리버티 '방화선(Firestarter)' 4대 분기 보상 요약 -->
+      <!-- 팬텀 리버티 방화선 4대 분기 -->
       <div class="cp-card cp-clip p-4 space-y-3">
-        <div>
-          <div class="text-[10px] font-cyber text-[#fcee0a] tracking-widest">PHANTOM LIBERTY // FIRESTARTER</div>
-          <h3 class="text-base font-black text-white">팬텀 리버티 '방화선' 4대 분기 보상 요약</h3>
-        </div>
+        <h3 class="text-base font-black text-white">팬텀 리버티 '방화선(Firestarter)' 4대 분기 보상</h3>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
-          <div class="bg-[#090a0f] border border-[#ff003c]/45 p-3 cp-clip-sm space-y-1.5">
-            <div class="text-[#ff003c] font-bold">루트 A · 송버드 배신 (리드 편)</div>
-            <p class="text-slate-200">시노슈어 벙커 진입 → <strong class="text-[#fcee0a]">에레부스(블랙월 SMG)</strong> 또는 <strong class="text-[#00f0ff]">밀리테크 칸토 Mk.6(블랙월 사이버덱)</strong> 중 1개 제작 가능.</p>
-            <p class="text-slate-400">• 송버드 생포(FIA 인계): 신규 엔딩 <strong class="text-white">'탑(The Tower)'</strong> 해금<br/>• 송버드 안락사: 탑 엔딩 미해금, 리드와 감정적 결말</p>
+          <div class="bg-[#0a0b10] border border-[#ff2a6d]/45 p-3 cp-clip-sm space-y-1.5">
+            <div class="text-[#ff2a6d] font-bold">루트 A · 송버드 배신 (리드 편)</div>
+            <p class="text-slate-200">시노슈어 벙커 → <strong class="text-[#fcee0a]">에레부스(흑벽 SMG)</strong> 또는 <strong class="text-[#00f0ff]">밀리테크 칸토 Mk.6(흑벽 사이버덱)</strong> 중 1개 제작.</p>
+            <p class="text-slate-400">• 생포(FIA 인계): 신규 엔딩 '탑(The Tower)' 해금<br/>• 안락사: 탑 엔딩 미해금</p>
           </div>
-          <div class="bg-[#090a0f] border border-[#00f0ff]/45 p-3 cp-clip-sm space-y-1.5">
-            <div class="text-[#00f0ff] font-bold">루트 B · 송버드 협력 (탈출 지원)</div>
+          <div class="bg-[#0a0b10] border border-[#00f0ff]/45 p-3 cp-clip-sm space-y-1.5">
+            <div class="text-[#00f0ff] font-bold">루트 B · 리드 배신 (송버드 협력)</div>
             <p class="text-slate-200">우주공항 결전 → 리드 처치 시 <strong class="text-[#fcee0a]">파리아(소음기 테크 권총)</strong> + 며칠 뒤 <strong class="text-[#00f0ff]">퀀텀 튜너(사이버웨어)</strong> 획득.</p>
-            <p class="text-slate-400">• 송버드 달로 발사: 퀀텀 튜너 획득<br/>• 막판에 리드에게 인계: 신규 엔딩 <strong class="text-white">'탑(The Tower)'</strong> 해금</p>
+            <p class="text-slate-400">• 달로 발사: 퀀텀 튜너 획득<br/>• 막판 리드 인계: 신규 엔딩 '탑(The Tower)' 해금</p>
           </div>
         </div>
       </div>
-
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 5: 메모 & 백업 (Memo & Backup) -->
+    <!-- TAB 6: 메모 & 백업 -->
     <!-- =================================================================== -->
     <section id="tab-memo" class="tab-panel hidden space-y-4">
-      <!-- 용병 퀵 메모장 -->
       <div class="cp-card cp-clip p-4 space-y-2.5">
         <div class="flex items-center justify-between">
           <div>
-            <div class="text-[10px] font-cyber text-[#fcee0a] tracking-widest">MERC QUICK NOTES</div>
+            <div class="text-[10px] font-cyber text-[#fcee0a] tracking-widest">QUICK MEMO PAD</div>
             <h2 class="text-base font-black text-white">용병 퀵 메모장</h2>
           </div>
-          <span id="memo-status" class="text-[10px] font-cyber text-[#00f0ff]">자동 저장 활성화</span>
+          <span id="memo-status" class="text-[10px] font-cyber text-[#00f0ff]">자동 저장 대기</span>
         </div>
         <textarea
           id="memo-textarea"
           rows="9"
-          placeholder="현재 진행 중인 의뢰, 다음에 살 사이버웨어, 테스트할 무기 조합 등을 자유롭게 적어두세요. 입력 즉시 자동 저장됩니다."
-          class="w-full bg-[#090a0f] border border-slate-700 focus:border-[#fcee0a] outline-none p-3.5 text-xs sm:text-sm text-slate-100 leading-relaxed placeholder-slate-500 cp-clip-sm resize-y"
+          placeholder="진행 중인 의뢰, 목표 사이버웨어, 테스트할 무기 조합 등을 적어두세요. 입력 즉시 자동 저장됩니다."
+          class="w-full bg-[#0a0b10] border border-slate-700 focus:border-[#fcee0a] outline-none p-3.5 text-xs sm:text-sm text-slate-100 leading-relaxed placeholder-slate-500 cp-clip-sm resize-y"
         ></textarea>
       </div>
 
-      <!-- 데이터 백업 & 복원 (JSON) -->
       <div class="cp-card cp-clip p-4 space-y-3">
         <div>
           <div class="text-[10px] font-cyber text-[#00f0ff] tracking-widest">DATA BACKUP // JSON</div>
           <h3 class="text-base font-black text-white">데이터 백업 · 복원 · 초기화</h3>
-          <p class="text-[11px] text-slate-400 mt-0.5">기기를 바꾸거나 브라우저 캐시를 지우기 전에 JSON 코드를 복사해 메모장에 백업해 두세요.</p>
         </div>
-
         <div class="flex flex-wrap gap-2">
-          <button id="btn-export-json" class="px-3.5 py-2 bg-[#fcee0a] text-[#090a0f] font-black text-xs cp-clip-sm cursor-pointer">
-            📋 백업 JSON 복사
-          </button>
-          <button id="btn-import-json" class="px-3.5 py-2 bg-[#12141e] border border-[#00f0ff] text-[#00f0ff] font-bold text-xs cp-clip-sm cursor-pointer">
-            📥 JSON 붙여넣어 복원
-          </button>
-          <button id="btn-reset-all" class="px-3.5 py-2 bg-[#12141e] border border-[#ff003c] text-[#ff003c] font-bold text-xs cp-clip-sm cursor-pointer ml-auto">
-            ⚠️ 전체 데이터 초기화
-          </button>
+          <button id="btn-export-json" class="px-3.5 py-2 bg-[#fcee0a] text-[#0a0b10] font-black text-xs cp-clip-sm cursor-pointer">📋 백업 복사</button>
+          <button id="btn-download-json" class="px-3.5 py-2 bg-[#12141e] border border-[#fcee0a]/60 text-[#fcee0a] font-bold text-xs cp-clip-sm cursor-pointer">💾 JSON 파일 저장</button>
+          <button id="btn-import-json" class="px-3.5 py-2 bg-[#12141e] border border-[#00f0ff] text-[#00f0ff] font-bold text-xs cp-clip-sm cursor-pointer">📥 JSON 복원</button>
+          <button id="btn-reset-all" class="px-3.5 py-2 bg-[#12141e] border border-[#ff2a6d] text-[#ff2a6d] font-bold text-xs cp-clip-sm cursor-pointer ml-auto">⚠️ 전체 초기화</button>
         </div>
-
         <textarea
           id="json-io-box"
           rows="4"
-          placeholder="백업 복원 시 여기에 JSON 텍스트를 붙여넣고 'JSON 붙여넣어 복원'을 누르세요."
-          class="w-full bg-[#090a0f] border border-slate-800 focus:border-[#00f0ff] outline-none p-3 text-[11px] font-cyber text-slate-300 placeholder-slate-600 cp-clip-sm"
+          placeholder="복원할 JSON 백업 데이터를 여기에 붙여넣고 'JSON 복원'을 누르세요."
+          class="w-full bg-[#0a0b10] border border-slate-800 focus:border-[#00f0ff] outline-none p-3 text-[11px] font-cyber text-slate-300 placeholder-slate-600 cp-clip-sm"
         ></textarea>
       </div>
     </section>
 
   </main>
 
-  <!-- 모바일 전용 하단 고정 6탭 네비게이션 바 -->
-  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0b0c14]/95 backdrop-blur-lg border-t border-[#00f0ff]/25 safe-bottom">
-    <div class="grid grid-cols-6">
-      <button data-tab="build" class="nav-tab mobile-tab active relative flex flex-col items-center justify-center py-2 cursor-pointer">
-        <span class="tab-bar absolute top-0 left-1.5 right-1.5 h-0.5 bg-[#fcee0a] shadow-[0_0_8px_#fcee0a]"></span>
-        <span class="text-sm leading-none">⚡</span>
-        <span class="text-[9px] font-bold mt-1">빌드</span>
-      </button>
-      <button data-tab="weapons" class="nav-tab mobile-tab relative flex flex-col items-center justify-center py-2 cursor-pointer">
-        <span class="tab-bar absolute top-0 left-1.5 right-1.5 h-0.5 bg-[#fcee0a] shadow-[0_0_8px_#fcee0a]"></span>
-        <span class="text-sm leading-none">⚔️</span>
-        <span class="text-[9px] font-bold mt-1">신화무기</span>
-      </button>
-      <button data-tab="loadouts" class="nav-tab mobile-tab relative flex flex-col items-center justify-center py-2 cursor-pointer">
-        <span class="tab-bar absolute top-0 left-1.5 right-1.5 h-0.5 bg-[#fcee0a] shadow-[0_0_8px_#fcee0a]"></span>
-        <span class="text-sm leading-none">🎯</span>
-        <span class="text-[9px] font-bold mt-1">조합</span>
-      </button>
-      <button data-tab="vehicles" class="nav-tab mobile-tab relative flex flex-col items-center justify-center py-2 cursor-pointer">
-        <span class="tab-bar absolute top-0 left-1.5 right-1.5 h-0.5 bg-[#fcee0a] shadow-[0_0_8px_#fcee0a]"></span>
-        <span class="text-sm leading-none">🏎️</span>
-        <span class="text-[9px] font-bold mt-1">탈것</span>
-      </button>
-      <button data-tab="custom" class="nav-tab mobile-tab relative flex flex-col items-center justify-center py-2 cursor-pointer">
-        <span class="tab-bar absolute top-0 left-1.5 right-1.5 h-0.5 bg-[#fcee0a] shadow-[0_0_8px_#fcee0a]"></span>
-        <span class="text-sm leading-none">👩</span>
-        <span class="text-[9px] font-bold mt-1">여캐</span>
-      </button>
-      <button data-tab="memo" class="nav-tab mobile-tab relative flex flex-col items-center justify-center py-2 cursor-pointer">
-        <span class="tab-bar absolute top-0 left-1.5 right-1.5 h-0.5 bg-[#fcee0a] shadow-[0_0_8px_#fcee0a]"></span>
-        <span class="text-sm leading-none">📝</span>
-        <span class="text-[9px] font-bold mt-1">메모</span>
-      </button>
-    </div>
-  </nav>
-
   <!-- 아이콘/앱 상태 모달 -->
   <div id="app-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
     <div class="cp-card cp-clip max-w-xs w-full p-5 text-center space-y-4">
       <div class="flex items-center justify-between">
-        <span class="font-cyber text-xs font-bold text-[#00f0ff]">PWA APP STATUS</span>
+        <span class="font-cyber text-xs font-bold text-[#00f0ff]">PWA ICON & STATUS</span>
         <button id="close-app-modal" class="text-slate-400 hover:text-white text-sm font-bold px-2 cursor-pointer">✕</button>
       </div>
       <div class="flex justify-center">
         <img id="modal-icon-img" src="" alt="NC2077 앱 아이콘" class="w-36 h-36 rounded-[28px] border-2 border-[#fcee0a]/70 shadow-[0_0_24px_rgba(252,238,10,0.3)]" />
       </div>
-      <div>
-        <span id="modal-mode-pill" class="inline-block font-cyber text-xs font-bold px-3 py-1 border cp-clip-sm"></span>
-      </div>
+      <div id="modal-mode-pill" class="inline-block font-cyber text-xs font-bold px-3 py-1 border cp-clip-sm"></div>
       <p class="text-xs text-slate-300 leading-relaxed">
-        아이폰 Safari 하단 <strong class="text-[#fcee0a]">공유 버튼(↑) → 홈 화면에 추가</strong>를 누르면 위 전용 아이콘과 함께 주소창 없는 전체화면 앱으로 실행됩니다.
+        아이폰 Safari 하단 <strong class="text-[#fcee0a]">공유(↑) → 홈 화면에 추가</strong>를 누르면 위 전용 아이콘과 함께 주소창 없는 전체화면 앱으로 실행됩니다.
       </p>
-      <button id="close-app-modal-btn" class="w-full py-2.5 bg-[#fcee0a] text-[#090a0f] font-black text-xs cp-clip-sm cursor-pointer">확인</button>
+      <button id="close-app-modal-btn" class="w-full py-2.5 bg-[#fcee0a] text-[#0a0b10] font-black text-xs cp-clip-sm cursor-pointer">확인</button>
     </div>
   </div>
 
-  <!-- 초기화 확인 모달 (alert/confirm 미사용) -->
+  <!-- 전체 초기화 확인 모달 -->
   <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="cp-card-red cp-clip max-w-xs w-full p-5 space-y-4">
-      <div class="text-sm font-black text-[#ff003c]">⚠️ 전체 데이터 초기화</div>
-      <p class="text-xs text-slate-200 leading-relaxed">저장된 빌드, 신화 무기 체크, 탈것, 메모가 모두 초기 상태로 되돌아갑니다. 계속할까요?</p>
+    <div class="cp-card-crimson cp-clip max-w-xs w-full p-5 space-y-4">
+      <div class="text-sm font-black text-[#ff2a6d]">⚠️ 전체 데이터 초기화</div>
+      <p class="text-xs text-slate-200 leading-relaxed">저장된 빌드, 신화 무기 체크, 여캐 커스텀, 탈것, 메모가 모두 초기화됩니다. 계속할까요?</p>
       <div class="flex gap-2">
         <button id="cancel-reset-btn" class="flex-1 py-2 bg-[#12141e] border border-slate-600 text-slate-200 text-xs font-bold cp-clip-sm cursor-pointer">취소</button>
-        <button id="confirm-reset-btn" class="flex-1 py-2 bg-[#ff003c] text-white text-xs font-black cp-clip-sm cursor-pointer">초기화 실행</button>
+        <button id="confirm-reset-btn" class="flex-1 py-2 bg-[#ff2a6d] text-white text-xs font-black cp-clip-sm cursor-pointer">초기화 실행</button>
       </div>
     </div>
   </div>
 
-  <!-- 토스트 알림 -->
-  <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-[#090a0f] border-2 border-[#fcee0a] text-[#fcee0a] px-4 py-2 text-xs font-bold shadow-[0_0_18px_rgba(252,238,10,0.4)] cp-clip-sm whitespace-nowrap"></div>
+  <!-- 토스트 -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-[#0a0b10] border-2 border-[#fcee0a] text-[#fcee0a] px-4 py-2 text-xs font-bold shadow-[0_0_18px_rgba(252,238,10,0.4)] cp-clip-sm whitespace-nowrap"></div>
 
   <script>
     // =========================================================================
-    // 1. 게임 데이터 (2.1+ 팬텀 리버티 기준)
+    // 1. 게임 데이터 (완전 하드코딩, 누락 없음)
     // =========================================================================
     const ATTRIBUTES = [
       { id: 'body', name: '신체 (Body)', icon: '💪', desc: '체력, 샷건·둔기, 아드레날린 러시' },
@@ -1002,9 +810,9 @@
 
     const PRESETS = [
       { id: 'gunslinger', name: '건슬링어', sub: '권총·리볼버', stats: { body: 18, reflexes: 20, tech: 20, int: 3, cool: 20 } },
-      { id: 'katana', name: '산데비스탄 카타나', sub: '초고속 근접', stats: { body: 20, reflexes: 20, tech: 20, int: 3, cool: 18 } },
+      { id: 'katana', name: '카타나 산데비스탄', sub: '초고속 근접', stats: { body: 20, reflexes: 20, tech: 20, int: 3, cool: 18 } },
       { id: 'netrunner', name: '넷러너', sub: '오버클럭·스마트', stats: { body: 20, reflexes: 15, tech: 20, int: 20, cool: 6 } },
-      { id: 'solo', name: '솔로 샷건', sub: '테크·파워 탱커', stats: { body: 20, reflexes: 20, tech: 20, int: 3, cool: 18 } }
+      { id: 'solo', name: '솔로', sub: '샷건·LMG 탱커', stats: { body: 20, reflexes: 20, tech: 20, int: 3, cool: 18 } }
     ];
 
     const SKILLS = [
@@ -1031,251 +839,266 @@
       { id: 'ps13', region: '도그타운 (PL)', loc: '헤비 하츠 클럽 남쪽 럭소르 하이츠 옥상 드론 잔해', pl: true, missable: false }
     ];
 
-    // 총 48종 신화 무기 (본편 벽걸이 30종 전체 포함 + PL/인기 종결 무기 18종)
+    // 정확히 48종 신화 무기 (벽걸이 30종 + 추가 인기/필수 18종)
     const ICONIC_WEAPONS = [
-      // 권총 & 리볼버 (23)
-      { id: 'dying_night', name: '다잉 나이트', cat: 'pistol', type: '파워 권총', wall: true, missable: false, bm: false, pl: false, loc: '메가빌딩 H10 2층 무기상 윌슨(무료 수령)' },
-      { id: 'kongou', name: '콩고', cat: 'pistol', type: '파워 권총', wall: true, missable: true, bm: true, pl: false, loc: '작업: 강도 - 콘페키 플라자 요리노부 침대 옆' },
-      { id: 'la_chingona', name: '라 칭고나 도라다', cat: 'pistol', type: '파워 권총', wall: true, missable: false, bm: false, pl: false, loc: '메인 "영웅들" 완료 후 엘 코요테 코호 제단(24시간 뒤)' },
-      { id: 'skippy', name: '스키피', cat: 'pistol', type: '스마트 권총', wall: true, missable: false, bm: false, pl: false, loc: '헤이우드 비스타 델 레이 골목 시신 옆' },
-      { id: 'lizzie', name: '리지', cat: 'pistol', type: '테크 권총', wall: true, missable: false, bm: false, pl: false, loc: '리지스 바 지하(주디 작업실 앞 테이블)' },
-      { id: 'seraph', name: '세라프', cat: 'pistol', type: '파워 권총', wall: true, missable: false, bm: false, pl: false, loc: '파드레(헤이우드) 픽서 의뢰 전체 완료 보상' },
-      { id: 'lexington_xmod2', name: '렉싱턴 X-MOD2', cat: 'pistol', type: '파워 권총', wall: false, missable: true, bm: false, pl: false, loc: '윌슨 사격 대회("사격 연습") 1등 우승 보상' },
-      { id: 'chaos', name: '카오스', cat: 'pistol', type: '테크 권총', wall: false, missable: true, bm: true, pl: false, loc: '작업: 픽업 - 로이스 처치 시 루팅' },
-      { id: 'death_taxes', name: '데스 앤 텍시스', cat: 'pistol', type: '파워 권총', wall: false, missable: true, bm: true, pl: false, loc: '주디 "전 애인" - 클라우드 마이코 사무실 소파' },
-      { id: 'doom_doom', name: '둠 둠', cat: 'pistol', type: '파워 리볼버', wall: false, missable: true, bm: true, pl: false, loc: '픽업에서 덤덤 생존 → "세컨드 컨플릭트" 토텐탄츠 처치' },
-      { id: 'malorian', name: '말로리안 암즈 3516', cat: 'pistol', type: '파워 권총', wall: true, missable: false, bm: false, pl: false, loc: '조니 "치핑 인" - 에부니케 호 그레이슨 처치' },
-      { id: 'crash', name: '크래시', cat: 'pistol', type: '파워 리볼버', wall: true, missable: false, bm: false, pl: false, loc: '리버 워드 보조 임무 "강을 따라" 완료 보상' },
-      { id: 'archangel', name: '아크엔젤', cat: 'pistol', type: '파워 리볼버', wall: true, missable: false, bm: false, pl: false, loc: '케리 유로다인 보조 임무 "최고의 사랑" 완료 보상' },
-      { id: 'amnesty', name: '암니스티', cat: 'pistol', type: '파워 리볼버', wall: false, missable: true, bm: false, pl: false, loc: '별 엔딩 루트 캠프 사격 챌린지(캐시디) 승리 보상' },
-      { id: 'pride', name: '프라이드', cat: 'pistol', type: '파워 권총', wall: false, missable: false, bm: false, pl: false, loc: '태양 엔딩(로그 루트) 클리어 후 완료 보상' },
-      { id: 'comrade_hammer', name: '코메레이드 해머', cat: 'pistol', type: '테크 리볼버', wall: true, missable: false, bm: false, pl: false, loc: '산토 도밍고 아로요 NCPD 조직범죄 보스(설계도)' },
-      { id: 'her_majesty', name: '폐하 (Her Majesty)', cat: 'pistol', type: '파워 권총', wall: false, missable: false, bm: false, pl: true, loc: 'PL 메인 "그녀가 가질 수 있는 것" 알렉스 지급' },
-      { id: 'mancinella', name: '만치넬라', cat: 'pistol', type: '파워 리볼버', wall: false, missable: false, bm: false, pl: true, loc: 'PL 미스터 핸즈 의뢰 "성자들" 완료 보상' },
-      { id: 'bald_eagle', name: '흰머리수리 (Bald Eagle)', cat: 'pistol', type: '파워 리볼버', wall: false, missable: true, bm: false, pl: true, loc: 'PL "방화선" 커트 핸슨 처치 후 루팅' },
-      { id: 'rosco', name: '로스코', cat: 'pistol', type: '파워 리볼버', wall: false, missable: false, bm: false, pl: true, loc: 'PL 의뢰 "도그타운의 법" 도저 처치/선택 보상' },
-      { id: 'ol_reliable', name: '믿음직한 친구 (Ol\' Reliable)', cat: 'pistol', type: '파워 리볼버', wall: false, missable: false, bm: false, pl: true, loc: 'PL 의뢰 "무거운 마음" 단테/리나 퀘스트 보상' },
-      { id: 'pariah', name: '파리아 (Pariah)', cat: 'pistol', type: '테크 권총', wall: false, missable: true, bm: false, pl: true, loc: 'PL 송버드 루트 우주공항 최종전 리드 처치 루팅' },
-      { id: 'laika', name: '라이카', cat: 'pistol', type: '테크 리볼버', wall: false, missable: false, bm: false, pl: true, loc: '도그타운 랜덤 에어드롭(보급품 투하) 상자' },
+      // === 벽걸이 30종 (isStashWall: true) ===
+      { id: 'dying_night', name: '다잉 나이트', category: '권총/리볼버', isStashWall: true, isMissable: false, blackMarket: false, isPL: false, location: '메가빌딩 H10 2층 무기상 윌슨에게 무료 수령' },
+      { id: 'lexington_xmod2', name: '렉싱턴 x-MOD2', category: '권총/리볼버', isStashWall: true, isMissable: true, blackMarket: false, isPL: false, location: '윌슨 사격 대회("사격 연습") 1등 우승 보상' },
+      { id: 'plan_b', name: '플랜 B', category: '권총/리볼버', isStashWall: true, isMissable: false, blackMarket: false, isPL: false, location: '배드랜드 매립지 덱스터 드숀 시신 루팅' },
+      { id: 'skippy', name: '스키피', category: '권총/리볼버', isStashWall: true, isMissable: false, blackMarket: false, isPL: false, location: '헤이우드 비스타 델 레이 골목 시신 옆' },
+      { id: 'la_chingona', name: '라 칭고나 도라다', category: '권총/리볼버', isStashWall: true, isMissable: false, blackMarket: false, isPL: false, location: '"영웅들" 완료 후 24시간 뒤 엘 코요테 코호 제단' },
+      { id: 'malorian', name: '말로리안 암즈 3516', category: '권총/리볼버', isStashWall: true, isMissable: false, blackMarket: false, isPL: false, location: '조니 보조 임무 "치핑 인" 에부니케 호 그레이슨 처치' },
+      { id: 'archangel', name: '아크엔젤', category: '권총/리볼버', isStashWall: true, isMissable: false, blackMarket: false, isPL: false, location: '케리 유로다인 보조 임무 "최고의 사랑" 완료 보상' },
+      { id: 'crash', name: '크래시', category: '권총/리볼버', isStashWall: true, isMissable: false, blackMarket: false, isPL: false, location: '리버 워드 보조 임무 "강을 따라" 완료 보상' },
+      { id: 'comrade_hammer', name: '콤라드의 망치', category: '권총/리볼버', isStashWall: true, isMissable: false, blackMarket: false, isPL: false, location: '산토 도밍고 아로요 NCPD 조직범죄 보스(설계도)' },
+      { id: 'seraph', name: '세라프', category: '권총/리볼버', isStashWall: true, isMissable: false, blackMarket: false, isPL: false, location: '파드레(헤이우드) 픽서 의뢰 전체 완료 보상' },
+      { id: 'mox', name: '목스', category: '샷건/SMG', isStashWall: true, isMissable: false, blackMarket: false, isPL: false, location: '주디 라인 완료 후 주디 아파트 주방 카운터' },
+      { id: 'bloody_maria', name: '블러디 마리아', category: '샷건/SMG', isStashWall: true, isMissable: false, blackMarket: false, isPL: false, location: '엘 카피탄(산토 도밍고) 픽서 의뢰 전체 완료 보상' },
+      { id: 'headsman', name: '헤즈맨', category: '샷건/SMG', isStashWall: true, isMissable: false, blackMarket: false, isPL: false, location: '웨스트브룩 노스 오크 NCPD 조직범죄 보스(설계도)' },
+      { id: 'sovereign', name: '주권', category: '샷건/SMG', isStashWall: true, isMissable: false, blackMarket: false, isPL: false, location: '웨스트브룩 재팬타운 NCPD 조직범죄 보스(설계도)' },
+      { id: 'buzzsaw', name: '버즈쏘', category: '샷건/SMG', isStashWall: true, isMissable: false, blackMarket: false, isPL: false, location: '왓슨 노스사이드 NCPD 조직범죄 보스(설계도)' },
+      { id: 'yinglong', name: '잉롱', category: '샷건/SMG', isStashWall: true, isMissable: false, blackMarket: false, isPL: false, location: '헤이우드 웰스프링스 NCPD 조직범죄 보스(설계도)' },
+      { id: 'psalm_11_6', name: '시편 11:6', category: '라이플/저격', isStashWall: true, isMissable: false, blackMarket: false, isPL: false, location: '왓슨 노스사이드 NCPD 조직범죄 보스(설계도)' },
+      { id: 'moron_labe', name: '모르온 라베', category: '라이플/저격', isStashWall: true, isMissable: false, blackMarket: false, isPL: false, location: '퍼시피카 웨스트 윈드 NCPD 조직범죄 보스(설계도)' },
+      { id: 'overwatch', name: '오버워치', category: '라이플/저격', isStashWall: true, isMissable: false, blackMarket: false, isPL: false, location: '파남 보조 임무 "폭풍의 라이더" 완료 보상' },
+      { id: 'breakthrough', name: '돌파', category: '라이플/저격', isStashWall: true, isMissable: false, blackMarket: false, isPL: false, location: '산토 도밍고 란초 코로나도 NCPD 조직범죄(설계도)' },
+      { id: 'satori', name: '사토리', category: '근접/투척', isStashWall: true, isMissable: true, blackMarket: true, isPL: false, location: '작업: 강도 - 콘페키 플라자 옥상 AV 내부' },
+      { id: 'jinchu_maru', name: '진추-마루', category: '근접/투척', isStashWall: true, isMissable: false, blackMarket: false, isPL: false, location: '메인 "안전하게 놀기" 오다 처치 후 루팅' },
+      { id: 'byakko', name: '뱌코', category: '근접/투척', isStashWall: true, isMissable: false, blackMarket: false, isPL: false, location: '와카코(웨스트브룩) 픽서 의뢰 8개 전체 완료 보상' },
+      { id: 'blue_fang', name: '블루 팽', category: '근접/투척', isStashWall: true, isMissable: false, blackMarket: false, isPL: false, location: '배드랜드 잭슨 플레인 근접 무기 상인 구매' },
+      { id: 'headhunter', name: '헤드헌터', category: '근접/투척', isStashWall: true, isMissable: false, blackMarket: false, isPL: false, location: '퍼시피카 웨스트 윈드 근접 무기 상인 구매' },
+      { id: 'butcher_cleaver', name: '부처의 식칼', category: '근접/투척', isStashWall: true, isMissable: false, blackMarket: true, isPL: false, location: '메인 "M\'ap Tann Pelen" 플라시드 정육점 테이블' },
+      { id: 'errata', name: '에라타', category: '근접/투척', isStashWall: true, isMissable: false, blackMarket: true, isPL: false, location: '메인 "재앙" 발전소 지하 용광로 내부' },
+      { id: 'nehan', name: '네한', category: '근접/투척', isStashWall: true, isMissable: true, blackMarket: true, isPL: false, location: '작업: 강도 - 사부로 아라사카 시신 루팅' },
+      { id: 'agaou', name: '아가우', category: '근접/투척', isStashWall: true, isMissable: false, blackMarket: false, isPL: true, location: '도그타운 럭소르 하이츠 범죄 활동 보스 처치' },
+      { id: 'rosco', name: '로스코', category: '권총/리볼버', isStashWall: true, isMissable: false, blackMarket: false, isPL: true, location: 'PL 의뢰 "도그타운의 법" 도저 처치/선택 보상' },
 
-      // 근접 (13)
-      { id: 'satori', name: '사토리', cat: 'melee', type: '카타나', wall: true, missable: true, bm: true, pl: false, loc: '작업: 강도 - 콘페키 플라자 옥상 AV 내부' },
-      { id: 'nehan', name: '네한', cat: 'melee', type: '투척 단검', wall: true, missable: true, bm: true, pl: false, loc: '작업: 강도 - 사부로 아라사카 시신 루팅' },
-      { id: 'jinchu_maru', name: '진추-마루', cat: 'melee', type: '카타나', wall: true, missable: false, bm: false, pl: false, loc: '메인 "안전하게 놀기" 오다 처치 후 루팅' },
-      { id: 'byakko', name: '뱌코', cat: 'melee', type: '카타나', wall: true, missable: false, bm: false, pl: false, loc: '와카코(웨스트브룩) 픽서 의뢰 8개 전체 완료 보상' },
-      { id: 'cocktail_stick', name: '칵테일 스틱', cat: 'melee', type: '카타나', wall: true, missable: true, bm: true, pl: false, loc: '메인 "자동 사랑" 클라우드 VIP 탈의실 화장대' },
-      { id: 'errata', name: '에라타', cat: 'melee', type: '열 카타나', wall: true, missable: false, bm: true, pl: false, loc: '메인 "재앙" 발전소 지하 용광로 안' },
-      { id: 'scalpel', name: '스칼펠', cat: 'melee', type: '카타나', wall: false, missable: false, bm: false, pl: false, loc: '애프터라이프 보조 임무 "일본 최고의 외과의" 보상' },
-      { id: 'tinker_bell', name: '팅커벨', cat: 'melee', type: '둔기', wall: false, missable: false, bm: false, pl: false, loc: '리버 "사냥" 농장 주택 비밀 방(스위치 작동)' },
-      { id: 'butcher_cleaver', name: '버처의 식칼', cat: 'melee', type: '도검', wall: true, missable: false, bm: true, pl: false, loc: '메인 "M\'ap Tann Pelen" 플라시드 정육점 테이블' },
-      { id: 'blue_fang', name: '블루 팡', cat: 'melee', type: '투척 단검', wall: true, missable: false, bm: false, pl: false, loc: '배드랜드 잭슨 플레인 근접 무기 상인 구매' },
-      { id: 'headhunter', name: '헤드헌터', cat: 'melee', type: '투척 단검', wall: true, missable: false, bm: false, pl: false, loc: '퍼시피카 웨스트 윈드 근접 무기 상인 구매' },
-      { id: 'agaou', name: '아가우 (Agaou)', cat: 'melee', type: '투척 도끼', wall: false, missable: false, bm: false, pl: true, loc: '도그타운 럭소르 하이츠 범죄 활동 보스 처치' },
-      { id: 'fang', name: '팽 (Fang)', cat: 'melee', type: '투척 단검', wall: false, missable: true, bm: false, pl: true, loc: 'PL "방화선" 커트 핸슨 처치 후 루팅' },
-
-      // 소총 & SMG & LMG (10)
-      { id: 'fenrir', name: '펀리르', cat: 'rifle', type: '파워 SMG', wall: true, missable: false, bm: false, pl: false, loc: '노스사이드 수도승 구출 보조 임무 창고 테이블' },
-      { id: 'psalm_11_6', name: '시편 11:6', cat: 'rifle', type: '파워 돌격소총', wall: true, missable: false, bm: false, pl: false, loc: '왓슨 노스사이드 NCPD 조직범죄 보스(설계도)' },
-      { id: 'buzzsaw', name: '버즈소', cat: 'rifle', type: '파워 SMG', wall: true, missable: false, bm: false, pl: false, loc: '왓슨 노스사이드 NCPD 조직범죄(설계도)' },
-      { id: 'yinglong', name: '잉롱', cat: 'rifle', type: '스마트 SMG', wall: true, missable: false, bm: false, pl: false, loc: '헤이우드 웰스프링스 NCPD 조직범죄 보스(설계도)' },
-      { id: 'moron_labe', name: '모론 라베', cat: 'rifle', type: '파워 돌격소총', wall: true, missable: false, bm: false, pl: false, loc: '퍼시피카 웨스트 윈드 NCPD 조직범죄 보스(설계도)' },
-      { id: 'divided_we_stand', name: '디바이디드 위 스탠드', cat: 'rifle', type: '스마트 돌격소총', wall: false, missable: false, bm: false, pl: false, loc: '6번가 보조 임무 "스타디움 러브" 우승 또는 처치' },
-      { id: 'problem_solver', name: '프로블럼 솔버', cat: 'rifle', type: '파워 SMG', wall: false, missable: false, bm: false, pl: false, loc: '파남 "폭풍의 라이더" 레이스 캠프 보스 처치' },
-      { id: 'erebus', name: '에레부스', cat: 'rifle', type: '파워 SMG', wall: false, missable: true, bm: false, pl: true, loc: 'PL 리드 루트 "어둠 속으로" 시노슈어 벙커 설계도' },
-      { id: 'wild_dog', name: '와일드 도그', cat: 'rifle', type: '파워 LMG', wall: false, missable: true, bm: false, pl: true, loc: 'PL "방화선" 커트 핸슨 처치 후 루팅' },
-      { id: 'hawk', name: '호크 (Hawk)', cat: 'rifle', type: '파워 돌격소총', wall: false, missable: false, bm: false, pl: true, loc: 'PL 메인 "루크레티아의 반영" 마이어스 은신처 소파' },
-
-      // 샷건 & 저격 & 정밀 (10)
-      { id: 'mox', name: '목스', cat: 'heavy', type: '파워 샷건', wall: true, missable: false, bm: false, pl: false, loc: '주디 라인 완료 후 주디 아파트 주방 카운터' },
-      { id: 'bloody_maria', name: '블러디 마리아', cat: 'heavy', type: '파워 샷건', wall: true, missable: false, bm: false, pl: false, loc: '엘 카피탄(산토 도밍고) 픽서 의뢰 전체 완료 보상' },
-      { id: 'sovereign', name: '주권', cat: 'heavy', type: '파워 샷건', wall: true, missable: false, bm: false, pl: false, loc: '웨스트브룩 재팬타운 NCPD 조직범죄 보스(설계도)' },
-      { id: 'headsman', name: '헤즈 업 (Headsman)', cat: 'heavy', type: '파워 샷건', wall: true, missable: false, bm: false, pl: false, loc: '웨스트브룩 노스 오크 NCPD 조직범죄 보스(설계도)' },
-      { id: 'ba_xing_chong', name: '바 싱 청', cat: 'heavy', type: '스마트 샷건', wall: true, missable: false, bm: false, pl: false, loc: '엔딩 후 에부니케 호 아담 스매셔 비밀 방(설계도)' },
-      { id: 'guts', name: '거츠 (레베카 샷건)', cat: 'heavy', type: '파워 샷건', wall: false, missable: false, bm: false, pl: false, loc: '기업 광장(시청 광장) 공원 중앙 수풀 속' },
-      { id: 'overwatch', name: '오버워치', cat: 'heavy', type: '파워 저격소총', wall: true, missable: false, bm: false, pl: false, loc: '파남 보조 임무 "폭풍의 라이더" 완료 보상' },
-      { id: 'breakthrough', name: '브레이크스루', cat: 'heavy', type: '테크 저격소총', wall: true, missable: false, bm: false, pl: false, loc: '산토 도밍고 란초 코로나도 NCPD 조직범죄(설계도)' },
-      { id: 'rasetzu', name: '라슈 (Rasetsu)', cat: 'heavy', type: '테크 저격소총', wall: false, missable: false, bm: false, pl: true, loc: 'PL 메인 "당신이 아는 것" 저격수 구간 후 획득' },
-      { id: 'sparky', name: '스파크 (Sparky)', cat: 'heavy', type: '파워 저격소총', wall: false, missable: false, bm: false, pl: true, loc: '도그타운 테라 코그니타 범죄 활동 보스 처치' }
+      // === 추가 인기/필수 신화 무기 18종 (isStashWall: false) ===
+      { id: 'kongou', name: '콩고', category: '권총/리볼버', isStashWall: false, isMissable: true, blackMarket: true, isPL: false, location: '작업: 강도 - 콘페키 플라자 요리노부 침대 옆' },
+      { id: 'death_taxes', name: '죽음과 세금', category: '권총/리볼버', isStashWall: false, isMissable: true, blackMarket: true, isPL: false, location: '주디 "전 애인" 클라우드 마이코 사무실 소파' },
+      { id: 'lizzie', name: '리지', category: '권총/리볼버', isStashWall: false, isMissable: false, blackMarket: false, isPL: false, location: '리지스 바 지하 주디 작업실 앞 테이블' },
+      { id: 'genjiroh', name: '겐지로', category: '권총/리볼버', isStashWall: false, isMissable: false, blackMarket: false, isPL: false, location: '노스 오크 아라사카 저택 사무실 (또는 안전하게 놀기)' },
+      { id: 'her_majesty', name: '허 마제스티', category: '권총/리볼버', isStashWall: false, isMissable: false, blackMarket: false, isPL: true, location: 'PL 메인 "그녀가 가질 수 있는 것" 알렉스 지급' },
+      { id: 'pariah', name: '파리아', category: '권총/리볼버', isStashWall: false, isMissable: true, blackMarket: false, isPL: true, location: 'PL 송버드 루트 우주공항 최종전 리드 처치 루팅' },
+      { id: 'pride', name: '프라이드', category: '권총/리볼버', isStashWall: false, isMissable: false, blackMarket: false, isPL: false, location: '태양 엔딩(로그 루트) 클리어 후 완료 보상' },
+      { id: 'amnesty', name: '암네스티', category: '권총/리볼버', isStashWall: false, isMissable: true, blackMarket: false, isPL: false, location: '별 엔딩 루트 캠프 사격 챌린지(캐시디) 승리 보상' },
+      { id: 'erebus', name: '에레부스', category: '샷건/SMG', isStashWall: false, isMissable: true, blackMarket: false, isPL: true, location: 'PL 리드 루트 "어둠 속으로" 시노슈어 벙커 설계도' },
+      { id: 'raiju', name: '레이주', category: '샷건/SMG', isStashWall: false, isMissable: false, blackMarket: false, isPL: true, location: '도그타운 롱쇼어 스택스 범죄 활동 보스 구역 상자' },
+      { id: 'fenrir', name: '페니르', category: '샷건/SMG', isStashWall: false, isMissable: false, blackMarket: false, isPL: false, location: '노스사이드 수도승 구출 보조 임무 창고 테이블' },
+      { id: 'guts', name: '거츠', category: '샷건/SMG', isStashWall: false, isMissable: false, blackMarket: false, isPL: false, location: '기업 광장(시청 광장) 공원 중앙 수풀 속 (레베카 샷건)' },
+      { id: 'order', name: '오더', category: '샷건/SMG', isStashWall: false, isMissable: false, blackMarket: false, isPL: true, location: '도그타운 EBM 페트로켐 스타디움 암시장 상인 구매' },
+      { id: 'deserter', name: '데저터', category: '샷건/SMG', isStashWall: false, isMissable: false, blackMarket: false, isPL: true, location: 'PL 의뢰 "도그타운의 법" 레온 린더 은신처 상자' },
+      { id: 'rasetsu', name: '라슈', category: '라이플/저격', isStashWall: false, isMissable: false, blackMarket: false, isPL: true, location: 'PL 메인 "당신이 아는 것" 저격수 구간 후 획득' },
+      { id: 'ofive', name: '오파이브', category: '라이플/저격', isStashWall: false, isMissable: false, blackMarket: false, isPL: false, location: '보조 임무 "비트 온 더 브랫: 아로요" 벅 승리 보상' },
+      { id: 'scalpel', name: '스칼펠', category: '근접/투척', isStashWall: false, isMissable: false, blackMarket: false, isPL: false, location: '애프터라이프 보조 임무 "일본 최고의 외과의" 보상' },
+      { id: 'cocktail_stick', name: '칵테일 스틱', category: '근접/투척', isStashWall: false, isMissable: true, blackMarket: true, isPL: false, location: '메인 "자동 사랑" 클라우드 VIP 탈의실 화장대' }
     ];
 
-    const HIDDEN_VEHICLES = [
-      { id: 'v1', name: '레이필드 칼리번 "머크맨"', type: '최고속 슈퍼카', loc: '"고스트 타운" 완료 후 배드랜드 터널 안 컨테이너(무료!)' },
-      { id: 'v2', name: '쿼드라 타입-66 "훈"', type: '무장 드리프트카', loc: '왓슨 노스사이드 폐창고(액트2 시작 즉시 무료 획득!)' },
-      { id: 'v3', name: '포르쉐 911 II (930) 터보', type: '조니 클래식카', loc: '"치핑 인" 그레이슨에게 열쇠 획득 → 크레인 컨테이너 하강' },
-      { id: 'v4', name: '쿼드라 터보-R V-테크', type: '시그니처 스포츠카', loc: '헤이우드 의뢰 "인생의 작업" 완료 후 후속 문자(섹스 온 휠즈)' },
-      { id: 'v5', name: '나자레 "이츠마데"', type: '타이거 클로 바이크', loc: '히든 퀘스트 "노상강도" / 올푸드 공장 옆 차고 비번: 0214' },
-      { id: 'v6', name: '재키의 아치', type: '커스텀 바이크', loc: '메인 "영웅들" 완료 후 마마 웰즈에게 열쇠 수령' },
-      { id: 'v7', name: '스콜피온의 아폴로', type: '노마드 바이크', loc: '파남 보조 임무 "인생은 계속된다" 완료 보상' },
-      { id: 'v8', name: '딜라메인 No.21', type: 'AI 자율주행 세단', loc: '딜라메인 보조 임무 "나를 잊지 마세요" 완료 보상' },
-      { id: 'v9', name: '알바라도 V4F 570 델레게이트', type: '황금 6륜 럭셔리카', loc: '"비트 온 더 브랫: 글렌" 승리 후 세자르에게 차+돈 요구' },
-      { id: 'v10', name: '스포트 R-7 "스털링"', type: 'PL 머슬카', loc: '팬텀 리버티 미스터 핸즈 의뢰 다수 완료 보상' }
-    ];
-
-    const SECRET_DIALOGUES = [
-      { id: 'sd1', step: '선택 01', text: '"아니, 그것도 망쳤지."' },
-      { id: 'sd2', step: '선택 02', text: '"나한테 원하는 게 뭐야?"' },
-      { id: 'sd3', step: '선택 03', text: '"알았어. 하지만 이번이 마지막 기회야."' }
-    ];
-
-    // 여캐 바닐라 커스텀 프리셋 4종
     const FEMALE_PRESETS = [
       {
         id: 'cold_beauty',
         tag: 'PRESET 01 // CLASSIC',
         name: '정석 흑발 냉미녀',
         short: '백옥 피부·긴 생머리',
-        desc: '하얀 피부에 흑발 생머리, 또렷한 이목구비를 살린 바닐라 최고 인기 정석 미인상.',
+        desc: '하얀 피부와 흑발 생머리, 또렷한 이목구비를 살린 바닐라 정석 미인상.',
         rows: [
-          { k: '피부 톤', v: '1번 (혈색 원하면 2번)' },
-          { k: '피부 유형', v: '04 (잡티 없는 도자기 피부)' },
-          { k: '헤어스타일', v: '29 (긴 흑발 생머리)' },
-          { k: '헤어 컬러', v: '순수 블랙' },
-          { k: '눈', v: '21 (또렷한 정석 미인 눈)' },
-          { k: '눈썹', v: '05 / 검정' },
-          { k: '코', v: '05 (오똑하고 얄쌍한 코)' },
-          { k: '입', v: '06 (비율 좋은 도톰한 입술)' },
-          { k: '턱', v: '03 (갸름한 V라인)' },
-          { k: '귀', v: '01 또는 14' },
-          { k: '사이버웨어·흉터·잡티', v: '전부 없음 (Off)' },
-          { k: '아이 메이크업', v: '08 / 검정 (깔끔한 아이라인)' },
-          { k: '립 메이크업', v: '01 / 장밋빛·코랄' },
-          { k: '치크 메이크업', v: '02 / 연한 핑크' }
+          { k: '피부 톤', v: '1번' },
+          { k: '피부 유형', v: '04 (도자기 피부)' },
+          { k: '헤어스타일', v: '29 (순수 블랙)' },
+          { k: '눈', v: '21' },
+          { k: '눈썹', v: '05 (검정)' },
+          { k: '코', v: '05' },
+          { k: '입', v: '06' },
+          { k: '턱', v: '03' },
+          { k: '귀', v: '01' },
+          { k: '아이 메이크업', v: '08 (검정)' },
+          { k: '립 메이크업', v: '01 (장밋빛·코랄)' },
+          { k: '치크 메이크업', v: '02 (연한 핑크)' },
+          { k: '사이버웨어·흉터·잡티', v: '전부 OFF' }
         ]
       },
       {
         id: 'natural_pure',
         tag: 'PRESET 02 // NATURAL',
         name: '청순 내추럴 미인',
-        short: '맑은 피부·순한 인상',
-        desc: '혈색 도는 맑은 피부와 부드러운 곡선으로 호감형·청순한 분위기를 강조한 조합.',
+        short: '맑은 혈색·순한 인상',
+        desc: '부드러운 곡선과 은은한 혈색으로 청순하고 자연스러운 호감형 인상.',
         rows: [
-          { k: '피부 톤', v: '2번 (은은한 혈색)' },
-          { k: '피부 유형', v: '01 또는 04' },
-          { k: '헤어스타일', v: '01 (자연 웨이브) / 19 (세미 단발)' },
-          { k: '헤어 컬러', v: '다크 브라운 또는 블랙' },
-          { k: '눈 / 눈동자', v: '14 또는 15 / 밝은 갈색·헤이즐' },
-          { k: '눈썹', v: '01 / 다크 브라운' },
-          { k: '코', v: '02 (부드러운 곡선)' },
-          { k: '입', v: '09 또는 13 (차분한 입술)' },
-          { k: '턱', v: '03 또는 12' },
-          { k: '귀', v: '01' },
-          { k: '사이버웨어·흉터', v: '없음 (Off)' },
-          { k: '아이 메이크업', v: '19 / 브라운·블랙 (은은한 라인)' },
-          { k: '립 메이크업', v: '06 / 피치 누드·코랄 (글로시)' },
-          { k: '치크 메이크업', v: '05 / 피치' }
+          { k: '피부 톤', v: '2번' },
+          { k: '피부 유형', v: '04' },
+          { k: '헤어스타일', v: '29 또는 01 (다크브라운/블랙)' },
+          { k: '눈', v: '14' },
+          { k: '눈썹', v: '05' },
+          { k: '코', v: '02' },
+          { k: '입', v: '09' },
+          { k: '턱', v: '03' },
+          { k: '귀', v: '14' },
+          { k: '아이 메이크업', v: '19 (연하게)' },
+          { k: '립 메이크업', v: '01 (코랄)' },
+          { k: '치크 메이크업', v: '05 (피치)' },
+          { k: '사이버웨어·흉터', v: 'OFF' }
         ]
       },
       {
         id: 'corpo_chic',
         tag: 'PRESET 03 // CORPO CHIC',
         name: '코포 시크 걸크러시',
-        short: '도도한 고양이상',
-        desc: '기업 출신 특유의 차갑고 세련된 카리스마가 돋보이는 칼단발·고양이상 조합.',
+        short: '칼단발·도도한 인상',
+        desc: '기업 출신 특유의 차갑고 세련된 카리스마가 돋보이는 칼단발 조합.',
         rows: [
-          { k: '피부 톤', v: '1번 또는 3번' },
-          { k: '피부 유형', v: '04' },
-          { k: '헤어스타일', v: '15 (칼단발) / 33 (세련된 업스타일)' },
-          { k: '헤어 컬러', v: '순수 블랙 또는 플래티넘 실버' },
-          { k: '눈', v: '22 또는 10 (날카로운 고양이상)' },
-          { k: '눈썹', v: '05 또는 02 / 검정' },
-          { k: '코', v: '05 또는 12' },
-          { k: '입', v: '01 또는 06' },
-          { k: '턱', v: '14 또는 17 (성숙한 윤곽)' },
-          { k: '귀', v: '04' },
-          { k: '사이버웨어', v: '없음 또는 01 (미니멀 골드 라인)' },
-          { k: '아이 메이크업', v: '07 / 검정 (스모키 캣아이)' },
-          { k: '립 메이크업', v: '01 / 딥 레드·버건디 (매트)' },
-          { k: '치크 메이크업', v: '02 (음영·컨투어 느낌)' }
+          { k: '피부 톤', v: '1번' },
+          { k: '피부 유형', v: '01' },
+          { k: '헤어스타일', v: '15 또는 19 (칼단발 블랙)' },
+          { k: '눈', v: '11' },
+          { k: '눈썹', v: '01' },
+          { k: '코', v: '05' },
+          { k: '입', v: '13' },
+          { k: '턱', v: '14' },
+          { k: '귀', v: '01' },
+          { k: '아이 메이크업', v: '07 (스모키)' },
+          { k: '립 메이크업', v: '06 (매트 레드/버건디)' },
+          { k: '사이버웨어', v: '01 (선택)' }
         ]
       },
       {
         id: 'cyber_edge',
-        tag: 'PRESET 04 // STREET EDGE',
+        tag: 'PRESET 04 // CYBER EDGE',
         name: '나이트시티 사이버 엣지',
-        short: '몽환·퇴폐미 감성',
-        desc: '스트리트 키드와 네온 야경에 완벽하게 녹아드는 몽환적이고 퇴폐적인 감성 조합.',
+        short: '투톤·네온 감성',
+        desc: '나이트 시티 야경과 사이버웨어 감성이 어우러지는 몽환적인 스트리트 스타일.',
         rows: [
-          { k: '피부 톤', v: '1번 (창백한 톤)' },
+          { k: '피부 톤', v: '2번' },
           { k: '피부 유형', v: '04' },
-          { k: '헤어스타일', v: '09 (울프컷·레이어드) 또는 29' },
-          { k: '헤어 컬러', v: '딥 퍼플 / 애쉬 실버 / 투톤 블랙' },
-          { k: '눈 / 눈동자', v: '12 또는 21 / 창백한 블루·바이올렛' },
-          { k: '눈썹', v: '05' },
-          { k: '코', v: '04 또는 05' },
+          { k: '헤어스타일', v: '32 (투톤/실버블랙)' },
+          { k: '눈', v: '21' },
+          { k: '눈썹', v: '07' },
+          { k: '코', v: '05' },
           { k: '입', v: '06' },
-          { k: '턱', v: '14' },
-          { k: '귀 / 피어싱', v: '귀 14 / 피어싱 03 또는 11' },
-          { k: '사이버웨어', v: '01 또는 03 (은은한 안면 라인)' },
-          { k: '아이 메이크업', v: '08 / 다크 스모키·버건디' },
-          { k: '립 메이크업', v: '07 / 딥 플럼·다크 로즈' },
-          { k: '치크 메이크업', v: '없음 (Off)' }
+          { k: '턱', v: '17' },
+          { k: '사이버웨어', v: '03 또는 07' },
+          { k: '아이 메이크업', v: '08' },
+          { k: '립 메이크업', v: '01 (딥로즈)' }
         ]
       }
     ];
 
-    const MY_CUSTOM_FIELDS = [
-      { id: 'skinTone', label: '피부 톤' },
-      { id: 'skinType', label: '피부 유형' },
-      { id: 'hair', label: '헤어스타일' },
-      { id: 'hairColor', label: '헤어 컬러' },
-      { id: 'eyes', label: '눈 / 눈동자' },
-      { id: 'eyebrows', label: '눈썹' },
-      { id: 'nose', label: '코' },
-      { id: 'mouth', label: '입' },
-      { id: 'jaw', label: '턱' },
-      { id: 'ears', label: '귀 / 피어싱' },
-      { id: 'cyberware', label: '사이버웨어' },
-      { id: 'makeup', label: '아이·립·치크' }
+    const HIDDEN_VEHICLES = [
+      { id: 'v1', name: '레이필드 칼리번 "머크모빌"', type: '최고속 슈퍼카', loc: '"고스트 타운" 완료 후 배드랜드 터널 안 컨테이너(무료)' },
+      { id: 'v2', name: '쿼드라 타입-66 "후니건"', type: '무장 드리프트카', loc: '왓슨 노스사이드 폐창고 (액트2 시작 즉시 무료)' },
+      { id: 'v3', name: '포르쉐 911 II (930) 터보', type: '조니 클래식카', loc: '"치핑 인" 그레이슨에게 열쇠 획득 → 크레인 컨테이너 하강' },
+      { id: 'v4', name: '쿼드라 터보-R V-테크', type: '시그니처 스포츠카', loc: '헤이우드 의뢰 "인생의 작업" 후속 퀘스트(섹스 온 휠즈)' },
+      { id: 'v5', name: '아치 나자레 "이츠마다"', type: '타이거 클로 바이크', loc: '히든 퀘스트 "노상강도" / 올푸드 공장 옆 차고 비번: 0214' },
+      { id: 'v6', name: '재키의 아치', type: '커스텀 바이크', loc: '메인 "영웅들" 완료 후 마마 웰즈에게 열쇠 수령' },
+      { id: 'v7', name: '맥키노 "비스트"', type: '클레어 오프로드', loc: '클레어 레이싱 퀘스트 "내 안의 야수" 완료 보상' },
+      { id: 'v8', name: '비엘레포르 알바라도 "바토"', type: '황금 6륜 럭셔리카', loc: '"비트 온 더 브랫: 글렌" 승리 후 세자르에게 차+돈 요구' },
+      { id: 'v9', name: '맥키노 "새구아로"', type: '노마드 픽업트럭', loc: '다코타(배드랜드) 픽서 의뢰 전체 완료 보상' },
+      { id: 'v10', name: '스콜피온의 아폴로', type: '노마드 바이크', loc: '파남 보조 임무 "인생은 계속된다" 완료 보상' }
+    ];
+
+    const SECRET_DIALOGUES = [
+      { id: 'sd1', step: '선택 01', text: '"아니, 그것도 망쳤지."' },
+      { id: 'sd2', step: '선택 02', text: '"뭘 원하는데?"' },
+      { id: 'sd3', step: '선택 03', text: '"좋아. 하지만 이게 마지막 기회야."' }
     ];
 
     // =========================================================================
-    // 2. 통합 상태 관리 (localStorage: nc_terminal_v2)
+    // 2. 방어적 상태 관리 (Storage Key: cp2077_merc_v22 + 구버전 안전 마이그레이션)
     // =========================================================================
-    const STORAGE_KEY = 'nc_terminal_v2';
+    const STORAGE_KEY = 'cp2077_merc_v22';
+    const LEGACY_KEY = 'nc_terminal_v2';
 
-    const DEFAULT_STATE = {
-      activeTab: 'build',
-      level: 60,
-      stats: { body: 18, reflexes: 20, tech: 20, int: 3, cool: 20 },
-      activePreset: 'gunslinger',
-      skills: {
-        headhunter: { lv15: false, lv35: false },
-        netrunner: { lv15: false, lv35: false },
-        shinobi: { lv15: false, lv35: false },
-        solo: { lv15: false, lv35: false },
-        engineer: { lv15: false, lv35: false }
-      },
-      shards: [],
-      relic: 0,
-      weapons: [],
-      weaponFilter: 'all',
-      vehicles: [],
-      secretDialogues: [],
-      activeCustomPreset: 'cold_beauty',
-      customChecks: {},
-      myCustomV: {},
-      memo: ''
-    };
+    function getDefaultState() {
+      return {
+        activeTab: 'build',
+        level: 60,
+        stats: { body: 18, reflexes: 20, tech: 20, int: 3, cool: 20 },
+        activePreset: 'gunslinger',
+        skills: {
+          headhunter: { lv15: false, lv35: false },
+          netrunner: { lv15: false, lv35: false },
+          shinobi: { lv15: false, lv35: false },
+          solo: { lv15: false, lv35: false },
+          engineer: { lv15: false, lv35: false }
+        },
+        shards: [],
+        relic: 0,
+        weapons: [],
+        weaponFilter: '전체',
+        vehicles: [],
+        secretDialogues: [],
+        activeCustomPreset: 'cold_beauty',
+        customChecks: {},
+        myCustomNotes: '',
+        memo: '',
+        memoSavedAt: ''
+      };
+    }
+
+    function mergeSafeState(parsed) {
+      const def = getDefaultState();
+      if (!parsed || typeof parsed !== 'object') return def;
+
+      const validFilters = ['전체', '벽걸이', '권총/리볼버', '샷건/SMG', '라이플/저격', '근접/투척', '놓침주의', '팬텀리버티'];
+      const validTabs = ['build', 'weapons', 'loadouts', 'custom', 'vehicles', 'memo'];
+
+      const safeSkills = def.skills;
+      if (parsed.skills && typeof parsed.skills === 'object') {
+        SKILLS.forEach(s => {
+          if (parsed.skills[s.id]) {
+            safeSkills[s.id] = {
+              lv15: Boolean(parsed.skills[s.id].lv15),
+              lv35: Boolean(parsed.skills[s.id].lv35)
+            };
+          }
+        });
+      }
+
+      return {
+        activeTab: validTabs.includes(parsed.activeTab) ? parsed.activeTab : def.activeTab,
+        level: Math.max(1, Math.min(60, Number(parsed.level) || 60)),
+        stats: {
+          body: Math.max(3, Math.min(20, Number(parsed.stats?.body) || def.stats.body)),
+          reflexes: Math.max(3, Math.min(20, Number(parsed.stats?.reflexes) || def.stats.reflexes)),
+          tech: Math.max(3, Math.min(20, Number(parsed.stats?.tech) || def.stats.tech)),
+          int: Math.max(3, Math.min(20, Number(parsed.stats?.int) || def.stats.int)),
+          cool: Math.max(3, Math.min(20, Number(parsed.stats?.cool) || def.stats.cool))
+        },
+        activePreset: parsed.activePreset || null,
+        skills: safeSkills,
+        shards: Array.isArray(parsed.shards) ? parsed.shards : [],
+        relic: Math.max(0, Math.min(15, Number(parsed.relic) || 0)),
+        weapons: Array.isArray(parsed.weapons) ? parsed.weapons : [],
+        weaponFilter: validFilters.includes(parsed.weaponFilter) ? parsed.weaponFilter : '전체',
+        vehicles: Array.isArray(parsed.vehicles) ? parsed.vehicles : [],
+        secretDialogues: Array.isArray(parsed.secretDialogues) ? parsed.secretDialogues : [],
+        activeCustomPreset: FEMALE_PRESETS.some(p => p.id === parsed.activeCustomPreset) ? parsed.activeCustomPreset : 'cold_beauty',
+        customChecks: (parsed.customChecks && typeof parsed.customChecks === 'object') ? parsed.customChecks : {},
+        myCustomNotes: typeof parsed.myCustomNotes === 'string' ? parsed.myCustomNotes : '',
+        memo: typeof parsed.memo === 'string' ? parsed.memo : '',
+        memoSavedAt: typeof parsed.memoSavedAt === 'string' ? parsed.memoSavedAt : ''
+      };
+    }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(DEFAULT_STATE);
-        const parsed = JSON.parse(raw);
-        return {
-          ...structuredClone(DEFAULT_STATE),
-          ...parsed,
-          stats: { ...DEFAULT_STATE.stats, ...(parsed.stats || {}) },
-          skills: { ...structuredClone(DEFAULT_STATE.skills), ...(parsed.skills || {}) },
-          customChecks: { ...(parsed.customChecks || {}) },
-          myCustomV: { ...(parsed.myCustomV || {}) }
-        };
+        if (raw) return mergeSafeState(JSON.parse(raw));
+        // 구버전 데이터 마이그레이션 시도
+        const legacy = localStorage.getItem(LEGACY_KEY);
+        if (legacy) {
+          const migrated = mergeSafeState(JSON.parse(legacy));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+          return migrated;
+        }
       } catch (e) {
-        return structuredClone(DEFAULT_STATE);
+        console.warn('저장 데이터 복구 중 기본값으로 초기화:', e);
       }
+      return getDefaultState();
     }
 
     let state = loadState();
+    let weaponQuery = '';
+    let toastTimer = null;
 
     function saveState() {
       try {
@@ -1285,9 +1108,9 @@
       }
     }
 
-    let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
+      if (!el) return;
       el.textContent = msg;
       el.classList.remove('hidden', 'toast-anim');
       void el.offsetWidth;
@@ -1297,7 +1120,7 @@
     }
 
     // =========================================================================
-    // 3. 탭 전환 & PWA 모달
+    // 3. 탭 전환 & PWA 상태 표시
     // =========================================================================
     function switchTab(tabId) {
       state.activeTab = tabId;
@@ -1307,89 +1130,84 @@
       const target = document.getElementById(`tab-${tabId}`);
       if (target) target.classList.remove('hidden');
 
-      document.querySelectorAll('.nav-tab').forEach(btn => {
+      document.querySelectorAll('.top-tab').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tabId);
       });
 
+      if (tabId === 'weapons') renderWeaponsTab();
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    document.querySelectorAll('.nav-tab').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-    });
-
-    // 아이콘/앱 모달
-    const appModal = document.getElementById('app-modal');
-    document.getElementById('open-app-modal').addEventListener('click', () => {
-      const img = document.getElementById('modal-icon-img');
-      if (window.__NC_ICON_V2__) img.src = window.__NC_ICON_V2__;
-
+    function updatePwaModeBadge() {
       const isStandalone = window.navigator.standalone === true ||
         window.matchMedia('(display-mode: standalone)').matches;
+      const badge = document.getElementById('header-mode-badge');
       const pill = document.getElementById('modal-mode-pill');
+
       if (isStandalone) {
-        pill.textContent = '● STANDALONE APP MODE';
-        pill.className = 'inline-block font-cyber text-xs font-bold px-3 py-1 border border-[#00f0ff] bg-[#00f0ff]/15 text-[#00f0ff] cp-clip-sm';
+        if (badge) {
+          badge.textContent = '● APP MODE';
+          badge.className = 'font-cyber text-[9px] font-bold px-1.5 py-0.5 border border-[#00f0ff] bg-[#00f0ff]/15 text-[#00f0ff]';
+        }
+        if (pill) {
+          pill.textContent = '● STANDALONE APP MODE';
+          pill.className = 'inline-block font-cyber text-xs font-bold px-3 py-1 border border-[#00f0ff] bg-[#00f0ff]/15 text-[#00f0ff] cp-clip-sm';
+        }
       } else {
-        pill.textContent = '● BROWSER WEB MODE';
-        pill.className = 'inline-block font-cyber text-xs font-bold px-3 py-1 border border-[#fcee0a] bg-[#fcee0a]/10 text-[#fcee0a] cp-clip-sm';
+        if (badge) {
+          badge.textContent = '● WEB MODE';
+          badge.className = 'font-cyber text-[9px] font-bold px-1.5 py-0.5 border border-[#fcee0a]/60 bg-[#fcee0a]/10 text-[#fcee0a]';
+        }
+        if (pill) {
+          pill.textContent = '● BROWSER WEB MODE';
+          pill.className = 'inline-block font-cyber text-xs font-bold px-3 py-1 border border-[#fcee0a] bg-[#fcee0a]/10 text-[#fcee0a] cp-clip-sm';
+        }
       }
-
-      appModal.classList.remove('hidden');
-      appModal.classList.add('flex');
-    });
-
-    function closeAppModal() {
-      appModal.classList.add('hidden');
-      appModal.classList.remove('flex');
     }
-    document.getElementById('close-app-modal').addEventListener('click', closeAppModal);
-    document.getElementById('close-app-modal-btn').addEventListener('click', closeAppModal);
-    appModal.addEventListener('click', (e) => { if (e.target === appModal) closeAppModal(); });
 
     // =========================================================================
-    // 4. TAB 1: 빌드 & 특전 렌더링
+    // 4. TAB 1: 빌드 & 특전
     // =========================================================================
-    function getMaxAttrPoints() {
-      return 21 + state.level; // Lv1 = 22pt (15 base + 7), Lv60 = 81pt
-    }
-
-    function getUsedAttrPoints() {
-      return Object.values(state.stats).reduce((a, b) => a + b, 0);
-    }
+    function getMaxAttrPoints() { return 21 + state.level; }
+    function getUsedAttrPoints() { return Object.values(state.stats).reduce((a, b) => a + b, 0); }
 
     function clampStatsToLevel() {
-      const maxPts = getMaxAttrPoints();
-      let overflow = getUsedAttrPoints() - maxPts;
+      let overflow = getUsedAttrPoints() - getMaxAttrPoints();
       if (overflow <= 0) return;
-      const keys = ['cool', 'int', 'tech', 'reflexes', 'body'];
-      for (const k of keys) {
+      for (const k of ['cool', 'int', 'tech', 'reflexes', 'body']) {
         if (overflow <= 0) break;
-        const canCut = state.stats[k] - 3;
-        const cut = Math.min(canCut, overflow);
+        const cut = Math.min(state.stats[k] - 3, overflow);
         state.stats[k] -= cut;
         overflow -= cut;
       }
     }
 
+    function updateAttr(id, target) {
+      const clamped = Math.max(3, Math.min(20, target));
+      const cur = state.stats[id];
+      const diff = clamped - cur;
+      const remain = getMaxAttrPoints() - getUsedAttrPoints();
+      state.stats[id] = diff > remain ? cur + remain : clamped;
+      state.activePreset = null;
+      saveState();
+      renderBuildTab();
+    }
+
     function renderBuildTab() {
       const maxAttr = getMaxAttrPoints();
       const usedAttr = getUsedAttrPoints();
-      const remainAttr = maxAttr - usedAttr;
-
       document.getElementById('char-level-val').textContent = state.level;
       document.getElementById('char-level-slider').value = state.level;
       document.getElementById('attr-used').textContent = usedAttr;
       document.getElementById('attr-max').textContent = maxAttr;
-      document.getElementById('attr-remain').textContent = remainAttr;
+      document.getElementById('attr-remain').textContent = maxAttr - usedAttr;
 
-      // 프리셋 버튼
       const presetBox = document.getElementById('preset-buttons');
       presetBox.innerHTML = PRESETS.map(p => {
         const active = state.activePreset === p.id;
         return `
           <button data-preset="${p.id}" class="preset-btn text-left p-2 cp-clip-sm border cursor-pointer transition ${
-            active ? 'bg-[#00f0ff]/15 border-[#00f0ff]' : 'bg-[#090a0f] border-slate-700 hover:border-[#fcee0a]'
+            active ? 'bg-[#00f0ff]/15 border-[#00f0ff]' : 'bg-[#0a0b10] border-slate-700 hover:border-[#fcee0a]'
           }">
             <div class="text-xs font-bold ${active ? 'text-[#00f0ff]' : 'text-white'}">${p.name}</div>
             <div class="text-[10px] text-slate-400">${p.sub}</div>
@@ -1406,12 +1224,10 @@
           state.activePreset = p.id;
           saveState();
           renderBuildTab();
-          showToast(`'${p.name}' 프리셋 적용 (Lv.60 기준)`);
+          showToast(`'${p.name}' 프리셋 적용 (Lv.60)`);
         });
       });
 
-      // 5대 특성 슬라이더
-      const milestones = [4, 9, 15, 20];
       const attrBox = document.getElementById('attributes-container');
       attrBox.innerHTML = ATTRIBUTES.map(a => {
         const val = state.stats[a.id];
@@ -1419,22 +1235,20 @@
           <div class="cp-card cp-clip-sm p-3.5 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <div class="text-sm font-bold text-white flex items-center gap-1.5">
-                  <span>${a.icon}</span><span class="truncate">${a.name}</span>
-                </div>
+                <div class="text-sm font-bold text-white flex items-center gap-1.5"><span>${a.icon}</span><span class="truncate">${a.name}</span></div>
                 <div class="text-[10px] text-slate-400 truncate">${a.desc}</div>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <button data-attr="${a.id}" data-d="-1" class="attr-btn w-7 h-7 bg-[#090a0f] border border-slate-600 text-white font-bold cp-clip-sm cursor-pointer">-</button>
+                <button data-attr="${a.id}" data-d="-1" class="attr-btn w-7 h-7 bg-[#0a0b10] border border-slate-600 text-white font-bold cp-clip-sm cursor-pointer">-</button>
                 <span class="font-cyber text-lg font-bold text-[#fcee0a] w-7 text-center">${val}</span>
-                <button data-attr="${a.id}" data-d="1" class="attr-btn w-7 h-7 bg-[#090a0f] border border-slate-600 text-white font-bold cp-clip-sm cursor-pointer">+</button>
+                <button data-attr="${a.id}" data-d="1" class="attr-btn w-7 h-7 bg-[#0a0b10] border border-slate-600 text-white font-bold cp-clip-sm cursor-pointer">+</button>
               </div>
             </div>
             <input type="range" min="3" max="20" value="${val}" data-attr="${a.id}" class="cp-slider attr-range" />
             <div class="grid grid-cols-4 gap-1.5">
-              ${milestones.map(m => `
+              ${[4, 9, 15, 20].map(m => `
                 <div class="text-center py-0.5 text-[10px] font-cyber font-bold border cp-clip-sm ${
-                  val >= m ? 'bg-[#00f0ff]/15 border-[#00f0ff]/70 text-[#00f0ff]' : 'bg-[#090a0f]/60 border-slate-800 text-slate-600'
+                  val >= m ? 'bg-[#00f0ff]/15 border-[#00f0ff]/70 text-[#00f0ff]' : 'bg-[#0a0b10]/60 border-slate-800 text-slate-600'
                 }">${m}</div>
               `).join('')}
             </div>
@@ -1443,19 +1257,12 @@
       }).join('');
 
       attrBox.querySelectorAll('.attr-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const id = btn.dataset.attr;
-          updateAttr(id, state.stats[id] + parseInt(btn.dataset.d, 10));
-        });
+        btn.addEventListener('click', () => updateAttr(btn.dataset.attr, state.stats[btn.dataset.attr] + parseInt(btn.dataset.d, 10)));
       });
-
       attrBox.querySelectorAll('.attr-range').forEach(r => {
-        r.addEventListener('input', (e) => {
-          updateAttr(e.target.dataset.attr, parseInt(e.target.value, 10));
-        });
+        r.addEventListener('input', (e) => updateAttr(e.target.dataset.attr, parseInt(e.target.value, 10)));
       });
 
-      // 특전 포인트 계산 (Max 82pt)
       const fromLvl = Math.max(0, state.level - 1);
       let fromSkills = 0;
       SKILLS.forEach(s => {
@@ -1463,27 +1270,25 @@
         if (state.skills[s.id]?.lv35) fromSkills++;
       });
       const fromShards = state.shards.length;
-      const totalPerks = fromLvl + fromSkills + fromShards;
 
       document.getElementById('perk-from-lvl').textContent = fromLvl;
       document.getElementById('perk-from-skills').textContent = fromSkills;
       document.getElementById('perk-from-shards').textContent = fromShards;
-      document.getElementById('perk-total').textContent = totalPerks;
+      document.getElementById('perk-total').textContent = fromLvl + fromSkills + fromShards;
       document.getElementById('shard-badge').textContent = `${fromShards}/13`;
 
-      // 스킬 숙련도 토글 버튼
       const skillsBox = document.getElementById('skills-container');
       skillsBox.innerHTML = SKILLS.map(s => {
         const sk = state.skills[s.id] || { lv15: false, lv35: false };
         return `
-          <div class="bg-[#090a0f]/85 border border-slate-800 p-2.5 cp-clip-sm flex sm:flex-col items-center justify-between gap-2">
+          <div class="bg-[#0a0b10]/85 border border-slate-800 p-2.5 cp-clip-sm flex sm:flex-col items-center justify-between gap-2">
             <span class="text-xs font-bold text-white">${s.name}</span>
             <div class="flex gap-1.5">
               <button data-sk="${s.id}" data-lv="lv15" class="sk-btn px-2 py-1 text-[10px] font-cyber font-bold border cp-clip-sm cursor-pointer ${
-                sk.lv15 ? 'bg-[#fcee0a] border-[#fcee0a] text-[#090a0f]' : 'bg-[#12141e] border-slate-700 text-slate-400'
+                sk.lv15 ? 'bg-[#fcee0a] border-[#fcee0a] text-[#0a0b10]' : 'bg-[#12141e] border-slate-700 text-slate-400'
               }">Lv15 +1</button>
               <button data-sk="${s.id}" data-lv="lv35" class="sk-btn px-2 py-1 text-[10px] font-cyber font-bold border cp-clip-sm cursor-pointer ${
-                sk.lv35 ? 'bg-[#00f0ff] border-[#00f0ff] text-[#090a0f]' : 'bg-[#12141e] border-slate-700 text-slate-400'
+                sk.lv35 ? 'bg-[#00f0ff] border-[#00f0ff] text-[#0a0b10]' : 'bg-[#12141e] border-slate-700 text-slate-400'
               }">Lv35 +1</button>
             </div>
           </div>
@@ -1492,15 +1297,12 @@
 
       skillsBox.querySelectorAll('.sk-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          const id = btn.dataset.sk;
-          const lv = btn.dataset.lv;
-          state.skills[id][lv] = !state.skills[id][lv];
+          state.skills[btn.dataset.sk][btn.dataset.lv] = !state.skills[btn.dataset.sk][btn.dataset.lv];
           saveState();
           renderBuildTab();
         });
       });
 
-      // 특전 샤드 13개 체크리스트
       const shardsBox = document.getElementById('shards-container');
       shardsBox.innerHTML = PERK_SHARDS.map(sh => {
         const done = state.shards.includes(sh.id);
@@ -1509,13 +1311,13 @@
             done ? 'item-done' : 'bg-[#12141e] border-slate-800 hover:border-[#00f0ff]/50'
           }">
             <div class="mt-0.5 w-4 h-4 shrink-0 border-2 flex items-center justify-center text-[10px] font-black ${
-              done ? 'bg-[#00f0ff] border-[#00f0ff] text-[#090a0f]' : 'border-slate-500 text-transparent'
+              done ? 'bg-[#00f0ff] border-[#00f0ff] text-[#0a0b10]' : 'border-slate-500 text-transparent'
             }">✓</div>
             <div class="min-w-0 text-xs">
               <div class="flex flex-wrap items-center gap-1">
                 <span class="item-title font-bold text-white">${sh.region}</span>
                 ${sh.pl ? '<span class="text-[9px] px-1 bg-[#fcee0a]/15 border border-[#fcee0a]/60 text-[#fcee0a] font-bold">PL</span>' : ''}
-                ${sh.missable ? '<span class="text-[9px] px-1 bg-[#ff003c]/20 border border-[#ff003c] text-[#ff003c] font-bold">놓침 주의!</span>' : ''}
+                ${sh.missable ? '<span class="text-[9px] px-1 bg-[#ff2a6d]/20 border border-[#ff2a6d] text-[#ff2a6d] font-bold">놓침주의!</span>' : ''}
               </div>
               <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">${sh.loc}</p>
             </div>
@@ -1526,79 +1328,24 @@
       shardsBox.querySelectorAll('.shard-item').forEach(el => {
         el.addEventListener('click', () => {
           const id = el.dataset.shard;
-          if (state.shards.includes(id)) state.shards = state.shards.filter(x => x !== id);
-          else state.shards.push(id);
+          state.shards = state.shards.includes(id) ? state.shards.filter(x => x !== id) : [...state.shards, id];
           saveState();
           renderBuildTab();
         });
       });
 
-      // 렐릭 포인트
       document.getElementById('relic-val').textContent = state.relic;
     }
 
-    function updateAttr(id, target) {
-      const clamped = Math.max(3, Math.min(20, target));
-      const cur = state.stats[id];
-      const diff = clamped - cur;
-      const remain = getMaxAttrPoints() - getUsedAttrPoints();
-      state.stats[id] = diff > remain ? cur + remain : clamped;
-      state.activePreset = null;
-      saveState();
-      renderBuildTab();
-    }
-
-    document.getElementById('char-level-slider').addEventListener('input', (e) => {
-      state.level = parseInt(e.target.value, 10);
-      clampStatsToLevel();
-      saveState();
-      renderBuildTab();
-    });
-
-    document.getElementById('lvl-minus').addEventListener('click', () => {
-      if (state.level > 1) {
-        state.level--;
-        clampStatsToLevel();
-        saveState();
-        renderBuildTab();
-      }
-    });
-
-    document.getElementById('lvl-plus').addEventListener('click', () => {
-      if (state.level < 60) {
-        state.level++;
-        saveState();
-        renderBuildTab();
-      }
-    });
-
-    document.getElementById('reset-attrs-btn').addEventListener('click', () => {
-      state.stats = { body: 3, reflexes: 3, tech: 3, int: 3, cool: 3 };
-      state.activePreset = null;
-      saveState();
-      renderBuildTab();
-      showToast('특성 포인트가 초기화되었습니다.');
-    });
-
-    document.getElementById('relic-minus').addEventListener('click', () => {
-      if (state.relic > 0) { state.relic--; saveState(); renderBuildTab(); }
-    });
-
-    document.getElementById('relic-plus').addEventListener('click', () => {
-      if (state.relic < 15) { state.relic++; saveState(); renderBuildTab(); }
-    });
-
     // =========================================================================
-    // 5. TAB 2: 신화 무기 렌더링
+    // 5. TAB 2: 신화 무기 (48종 완벽 렌더링)
     // =========================================================================
-    let weaponQuery = '';
-
     function renderWeaponsTab() {
       const total = ICONIC_WEAPONS.length;
-      const collectedTotal = state.weapons.length;
+      const collectedTotal = state.weapons.filter(id => ICONIC_WEAPONS.some(w => w.id === id)).length;
       const totalPct = Math.round((collectedTotal / total) * 100);
 
-      const wallItems = ICONIC_WEAPONS.filter(w => w.wall);
+      const wallItems = ICONIC_WEAPONS.filter(w => w.isStashWall);
       const collectedWall = wallItems.filter(w => state.weapons.includes(w.id)).length;
       const wallPct = Math.round((collectedWall / wallItems.length) * 100);
 
@@ -1610,13 +1357,12 @@
       document.getElementById('w-wall-pct').textContent = `${wallPct}%`;
       document.getElementById('w-wall-bar').style.width = `${wallPct}%`;
 
-      // 필터 칩 스타일
       document.querySelectorAll('.wf-chip').forEach(btn => {
         const active = btn.dataset.wf === state.weaponFilter;
         if (active) {
-          btn.className = 'wf-chip shrink-0 px-3 py-1.5 text-xs font-bold border border-[#fcee0a] bg-[#fcee0a] text-[#090a0f] cp-clip-sm cursor-pointer';
-        } else if (btn.dataset.wf === 'missable') {
-          btn.className = 'wf-chip shrink-0 px-3 py-1.5 text-xs font-bold border border-[#ff003c]/60 bg-[#12141e] text-[#ff003c] cp-clip-sm cursor-pointer';
+          btn.className = 'wf-chip shrink-0 px-3 py-1.5 text-xs font-bold border border-[#fcee0a] bg-[#fcee0a] text-[#0a0b10] cp-clip-sm cursor-pointer';
+        } else if (btn.dataset.wf === '놓침주의') {
+          btn.className = 'wf-chip shrink-0 px-3 py-1.5 text-xs font-bold border border-[#ff2a6d]/60 bg-[#12141e] text-[#ff2a6d] cp-clip-sm cursor-pointer';
         } else {
           btn.className = 'wf-chip shrink-0 px-3 py-1.5 text-xs font-bold border border-slate-700 bg-[#12141e] text-slate-300 cp-clip-sm cursor-pointer';
         }
@@ -1624,21 +1370,17 @@
 
       const q = weaponQuery.trim().toLowerCase();
       const filtered = ICONIC_WEAPONS.filter(w => {
-        if (state.weaponFilter === 'wall' && !w.wall) return false;
-        if (state.weaponFilter === 'pistol' && w.cat !== 'pistol') return false;
-        if (state.weaponFilter === 'melee' && w.cat !== 'melee') return false;
-        if (state.weaponFilter === 'rifle' && w.cat !== 'rifle') return false;
-        if (state.weaponFilter === 'heavy' && w.cat !== 'heavy') return false;
-        if (state.weaponFilter === 'pl' && !w.pl) return false;
-        if (state.weaponFilter === 'missable' && !w.missable) return false;
-        if (state.weaponFilter === 'uncollected' && state.weapons.includes(w.id)) return false;
-        if (q && !`${w.name} ${w.type} ${w.loc}`.toLowerCase().includes(q)) return false;
+        if (state.weaponFilter === '벽걸이' && !w.isStashWall) return false;
+        if (['권총/리볼버', '샷건/SMG', '라이플/저격', '근접/투척'].includes(state.weaponFilter) && w.category !== state.weaponFilter) return false;
+        if (state.weaponFilter === '놓침주의' && !w.isMissable) return false;
+        if (state.weaponFilter === '팬텀리버티' && !w.isPL) return false;
+        if (q && !`${w.name} ${w.category} ${w.location}`.toLowerCase().includes(q)) return false;
         return true;
       });
 
       const list = document.getElementById('weapons-list');
       if (filtered.length === 0) {
-        list.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-slate-500 border border-dashed border-slate-700 cp-clip-sm">조건에 맞는 신화 무기가 없습니다.</div>`;
+        list.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-slate-500 border border-dashed border-slate-700 cp-clip-sm">검색 조건에 맞는 신화 무기가 없습니다.</div>`;
         return;
       }
 
@@ -1647,18 +1389,18 @@
         return `
           <div data-wid="${w.id}" class="weapon-row cp-card cp-clip-sm p-3 cursor-pointer transition flex items-start gap-2.5 ${done ? 'item-done' : ''}">
             <div class="mt-0.5 w-5 h-5 shrink-0 border-2 flex items-center justify-center text-xs font-black ${
-              done ? 'bg-[#00f0ff] border-[#00f0ff] text-[#090a0f]' : 'border-slate-500 text-transparent'
+              done ? 'bg-[#00f0ff] border-[#00f0ff] text-[#0a0b10]' : 'border-slate-500 text-transparent'
             }">✓</div>
             <div class="min-w-0 flex-1">
               <div class="flex flex-wrap items-center gap-1">
                 <span class="item-title text-sm font-bold text-white">${w.name}</span>
-                <span class="text-[10px] px-1.5 py-0.5 bg-slate-800 text-slate-300 font-semibold">${w.type}</span>
-                ${w.wall ? '<span class="text-[9px] px-1.5 py-0.5 bg-[#fcee0a]/15 border border-[#fcee0a]/60 text-[#fcee0a] font-bold">벽걸이</span>' : ''}
-                ${w.missable ? '<span class="text-[9px] px-1.5 py-0.5 bg-[#ff003c]/20 border border-[#ff003c] text-[#ff003c] font-bold">놓침주의</span>' : ''}
-                ${w.bm ? '<span class="text-[9px] px-1.5 py-0.5 bg-emerald-500/15 border border-emerald-400/60 text-emerald-300 font-bold">암시장 복구가능</span>' : ''}
-                ${w.pl ? '<span class="text-[9px] px-1.5 py-0.5 bg-[#00f0ff]/15 border border-[#00f0ff]/60 text-[#00f0ff] font-bold">PL</span>' : ''}
+                <span class="text-[10px] px-1.5 py-0.5 bg-slate-800 text-slate-300 font-semibold">${w.category}</span>
+                ${w.isStashWall ? '<span class="text-[9px] px-1.5 py-0.5 bg-[#fcee0a]/15 border border-[#fcee0a]/60 text-[#fcee0a] font-bold">벽걸이</span>' : ''}
+                ${w.isMissable ? '<span class="text-[9px] px-1.5 py-0.5 bg-[#ff2a6d]/20 border border-[#ff2a6d] text-[#ff2a6d] font-bold">놓침주의</span>' : ''}
+                ${w.blackMarket ? '<span class="text-[9px] px-1.5 py-0.5 bg-emerald-500/15 border border-emerald-400/60 text-emerald-300 font-bold">암시장 복구</span>' : ''}
+                ${w.isPL ? '<span class="text-[9px] px-1.5 py-0.5 bg-[#00f0ff]/15 border border-[#00f0ff]/60 text-[#00f0ff] font-bold">PL</span>' : ''}
               </div>
-              <p class="text-[11px] text-slate-300 mt-1 leading-snug">📍 ${w.loc}</p>
+              <p class="text-[11px] text-slate-300 mt-1 leading-snug">📍 ${w.location}</p>
             </div>
           </div>
         `;
@@ -1667,103 +1409,25 @@
       list.querySelectorAll('.weapon-row').forEach(row => {
         row.addEventListener('click', () => {
           const id = row.dataset.wid;
-          if (state.weapons.includes(id)) state.weapons = state.weapons.filter(x => x !== id);
-          else state.weapons.push(id);
+          state.weapons = state.weapons.includes(id) ? state.weapons.filter(x => x !== id) : [...state.weapons, id];
           saveState();
           renderWeaponsTab();
         });
       });
     }
 
-    document.querySelectorAll('.wf-chip').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.weaponFilter = btn.dataset.wf;
-        saveState();
-        renderWeaponsTab();
-      });
-    });
-
-    document.getElementById('weapon-search').addEventListener('input', (e) => {
-      weaponQuery = e.target.value;
-      renderWeaponsTab();
-    });
-
     // =========================================================================
-    // 6. TAB 4: 탈것 & 엔딩 렌더링
-    // =========================================================================
-    function renderVehiclesTab() {
-      document.getElementById('veh-count').textContent = `${state.vehicles.length} / ${HIDDEN_VEHICLES.length}`;
-
-      const vList = document.getElementById('vehicles-list');
-      vList.innerHTML = HIDDEN_VEHICLES.map(v => {
-        const done = state.vehicles.includes(v.id);
-        return `
-          <div data-vid="${v.id}" class="veh-row cp-card cp-clip-sm p-3 cursor-pointer transition flex items-start gap-2.5 ${done ? 'item-done' : ''}">
-            <div class="mt-0.5 w-5 h-5 shrink-0 border-2 flex items-center justify-center text-xs font-black ${
-              done ? 'bg-[#00f0ff] border-[#00f0ff] text-[#090a0f]' : 'border-slate-500 text-transparent'
-            }">✓</div>
-            <div class="min-w-0 flex-1">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="item-title text-sm font-bold text-white">${v.name}</span>
-                <span class="text-[10px] px-1.5 py-0.5 bg-slate-800 text-[#fcee0a] font-semibold">${v.type}</span>
-              </div>
-              <p class="text-[11px] text-slate-300 mt-1 leading-snug">📍 ${v.loc}</p>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      vList.querySelectorAll('.veh-row').forEach(el => {
-        el.addEventListener('click', () => {
-          const id = el.dataset.vid;
-          if (state.vehicles.includes(id)) state.vehicles = state.vehicles.filter(x => x !== id);
-          else state.vehicles.push(id);
-          saveState();
-          renderVehiclesTab();
-        });
-      });
-
-      // 히든 엔딩 3대사 체크리스트
-      const sdBox = document.getElementById('secret-dialogue-container');
-      sdBox.innerHTML = SECRET_DIALOGUES.map(d => {
-        const done = state.secretDialogues.includes(d.id);
-        return `
-          <div data-sd="${d.id}" class="sd-row p-3 border cp-clip-sm cursor-pointer transition ${
-            done ? 'bg-[#00f0ff]/15 border-[#00f0ff] text-[#00f0ff]' : 'bg-[#090a0f]/85 border-[#ff003c]/50 text-white'
-          }">
-            <div class="flex items-center justify-between text-[10px] font-cyber font-bold mb-1">
-              <span class="${done ? 'text-[#00f0ff]' : 'text-[#fcee0a]'}">${d.step}</span>
-              <span>${done ? '✅ 완료' : '⬜ 체크'}</span>
-            </div>
-            <div class="text-xs font-bold leading-snug">${d.text}</div>
-          </div>
-        `;
-      }).join('');
-
-      sdBox.querySelectorAll('.sd-row').forEach(el => {
-        el.addEventListener('click', () => {
-          const id = el.dataset.sd;
-          if (state.secretDialogues.includes(id)) state.secretDialogues = state.secretDialogues.filter(x => x !== id);
-          else state.secretDialogues.push(id);
-          saveState();
-          renderVehiclesTab();
-        });
-      });
-    }
-
-    // =========================================================================
-    // 6-2. TAB 5: 여캐 커스텀 렌더링
+    // 6. TAB 4: 여캐 커스텀
     // =========================================================================
     function renderCustomTab() {
       const preset = FEMALE_PRESETS.find(p => p.id === state.activeCustomPreset) || FEMALE_PRESETS[0];
 
-      // 4종 프리셋 선택 탭
       const tabsEl = document.getElementById('custom-preset-tabs');
       tabsEl.innerHTML = FEMALE_PRESETS.map(p => {
         const active = p.id === preset.id;
         return `
           <button data-cp="${p.id}" class="cp-preset-btn text-left p-2.5 border cp-clip-sm cursor-pointer transition ${
-            active ? 'bg-[#fcee0a]/15 border-[#fcee0a]' : 'bg-[#090a0f] border-slate-700 hover:border-[#00f0ff]'
+            active ? 'bg-[#fcee0a]/15 border-[#fcee0a]' : 'bg-[#0a0b10] border-slate-700 hover:border-[#00f0ff]'
           }">
             <div class="text-xs font-bold ${active ? 'text-[#fcee0a]' : 'text-white'}">${p.name}</div>
             <div class="text-[10px] text-slate-400 mt-0.5">${p.short}</div>
@@ -1779,24 +1443,22 @@
         });
       });
 
-      // 선택된 프리셋 상세 정보 & 체크 수
-      const checkedList = state.customChecks[preset.id] || [];
+      const checkedList = Array.isArray(state.customChecks[preset.id]) ? state.customChecks[preset.id] : [];
       document.getElementById('custom-preset-tag').textContent = preset.tag;
       document.getElementById('custom-preset-title').textContent = preset.name;
       document.getElementById('custom-preset-desc').textContent = preset.desc;
       document.getElementById('custom-check-count').textContent = `${checkedList.length} / ${preset.rows.length}`;
 
-      // 슬라이더 체크리스트 렌더링
       const listEl = document.getElementById('custom-sliders-list');
       listEl.innerHTML = preset.rows.map((row, idx) => {
         const done = checkedList.includes(idx);
         return `
           <div data-ridx="${idx}" class="cp-slider-row p-2.5 border cp-clip-sm cursor-pointer transition flex items-center justify-between gap-2 ${
-            done ? 'item-done' : 'bg-[#090a0f]/90 border-slate-800 hover:border-[#00f0ff]/60'
+            done ? 'item-done' : 'bg-[#0a0b10]/90 border-slate-800 hover:border-[#00f0ff]/60'
           }">
             <div class="flex items-center gap-2 min-w-0">
               <div class="w-4 h-4 shrink-0 border-2 flex items-center justify-center text-[10px] font-black ${
-                done ? 'bg-[#00f0ff] border-[#00f0ff] text-[#090a0f]' : 'border-slate-500 text-transparent'
+                done ? 'bg-[#00f0ff] border-[#00f0ff] text-[#0a0b10]' : 'border-slate-500 text-transparent'
               }">✓</div>
               <span class="item-title text-xs font-bold text-slate-300 shrink-0">${row.k}</span>
             </div>
@@ -1808,144 +1470,247 @@
       listEl.querySelectorAll('.cp-slider-row').forEach(el => {
         el.addEventListener('click', () => {
           const idx = parseInt(el.dataset.ridx, 10);
-          const cur = state.customChecks[preset.id] || [];
-          state.customChecks[preset.id] = cur.includes(idx)
-            ? cur.filter(x => x !== idx)
-            : [...cur, idx];
+          const cur = Array.isArray(state.customChecks[preset.id]) ? state.customChecks[preset.id] : [];
+          state.customChecks[preset.id] = cur.includes(idx) ? cur.filter(x => x !== idx) : [...cur, idx];
           saveState();
           renderCustomTab();
         });
       });
 
-      // 내 커스텀 수치 기록장 입력칸
-      const myGrid = document.getElementById('my-custom-v-grid');
-      myGrid.innerHTML = MY_CUSTOM_FIELDS.map(f => `
-        <label class="block bg-[#090a0f] border border-slate-800 p-2 cp-clip-sm">
-          <span class="block text-[10px] text-slate-400 mb-1">${f.label}</span>
-          <input
-            type="text"
-            data-mf="${f.id}"
-            value="${(state.myCustomV[f.id] || '').replace(/"/g, '&quot;')}"
-            placeholder="번호/색상 입력"
-            class="my-v-input w-full bg-transparent text-xs font-bold text-[#fcee0a] placeholder-slate-600 outline-none"
-          />
-        </label>
-      `).join('');
+      document.getElementById('my-custom-notes').value = state.myCustomNotes || '';
+    }
 
-      myGrid.querySelectorAll('.my-v-input').forEach(inp => {
-        inp.addEventListener('input', (e) => {
-          state.myCustomV[e.target.dataset.mf] = e.target.value;
+    // =========================================================================
+    // 7. TAB 5: 탈것 & 엔딩
+    // =========================================================================
+    function renderVehiclesTab() {
+      document.getElementById('veh-count').textContent = `${state.vehicles.length} / ${HIDDEN_VEHICLES.length}`;
+
+      const vList = document.getElementById('vehicles-list');
+      vList.innerHTML = HIDDEN_VEHICLES.map(v => {
+        const done = state.vehicles.includes(v.id);
+        return `
+          <div data-vid="${v.id}" class="veh-row cp-card cp-clip-sm p-3 cursor-pointer transition flex items-start gap-2.5 ${done ? 'item-done' : ''}">
+            <div class="mt-0.5 w-5 h-5 shrink-0 border-2 flex items-center justify-center text-xs font-black ${
+              done ? 'bg-[#00f0ff] border-[#00f0ff] text-[#0a0b10]' : 'border-slate-500 text-transparent'
+            }">✓</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="item-title text-sm font-bold text-white">${v.name}</span>
+                <span class="text-[10px] px-1.5 py-0.5 bg-slate-800 text-[#fcee0a] font-semibold">${v.type}</span>
+              </div>
+              <p class="text-[11px] text-slate-300 mt-1 leading-snug">📍 ${v.loc}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      vList.querySelectorAll('.veh-row').forEach(el => {
+        el.addEventListener('click', () => {
+          const id = el.dataset.vid;
+          state.vehicles = state.vehicles.includes(id) ? state.vehicles.filter(x => x !== id) : [...state.vehicles, id];
           saveState();
+          renderVehiclesTab();
+        });
+      });
+
+      const sdBox = document.getElementById('secret-dialogue-container');
+      sdBox.innerHTML = SECRET_DIALOGUES.map(d => {
+        const done = state.secretDialogues.includes(d.id);
+        return `
+          <div data-sd="${d.id}" class="sd-row p-3 border cp-clip-sm cursor-pointer transition ${
+            done ? 'bg-[#00f0ff]/15 border-[#00f0ff] text-[#00f0ff]' : 'bg-[#0a0b10]/85 border-[#ff2a6d]/50 text-white'
+          }">
+            <div class="flex items-center justify-between text-[10px] font-cyber font-bold mb-1">
+              <span class="${done ? 'text-[#00f0ff]' : 'text-[#fcee0a]'}">${d.step}</span>
+              <span>${done ? '✅ 완료' : '⬜ 체크'}</span>
+            </div>
+            <div class="text-xs font-bold leading-snug">${d.text}</div>
+          </div>
+        `;
+      }).join('');
+
+      sdBox.querySelectorAll('.sd-row').forEach(el => {
+        el.addEventListener('click', () => {
+          const id = el.dataset.sd;
+          state.secretDialogues = state.secretDialogues.includes(id) ? state.secretDialogues.filter(x => x !== id) : [...state.secretDialogues, id];
+          saveState();
+          renderVehiclesTab();
         });
       });
     }
 
-    document.getElementById('reset-custom-checks').addEventListener('click', () => {
-      state.customChecks[state.activeCustomPreset] = [];
-      saveState();
-      renderCustomTab();
-      showToast('현재 프리셋의 체크가 초기화되었습니다.');
-    });
-
     // =========================================================================
-    // 7. TAB 6: 메모 & 백업
+    // 8. TAB 6: 메모 & 백업
     // =========================================================================
-    const memoArea = document.getElementById('memo-textarea');
-    const memoStatus = document.getElementById('memo-status');
-    const memoCharCount = document.getElementById('memo-char-count');
-    let memoTimer = null;
-
-    function initMemoTab() {
-      memoArea.value = state.memo || '';
-      if (memoCharCount) memoCharCount.textContent = `${memoArea.value.length}자`;
+    function renderMemoTab() {
+      document.getElementById('memo-textarea').value = state.memo || '';
+      document.getElementById('memo-status').textContent = state.memoSavedAt ? `저장됨 ${state.memoSavedAt}` : '자동 저장 활성화';
     }
 
-    memoArea.addEventListener('input', (e) => {
-      state.memo = e.target.value;
-      if (memoCharCount) memoCharCount.textContent = `${state.memo.length}자`;
-      memoStatus.textContent = '저장 중...';
-      clearTimeout(memoTimer);
-      memoTimer = setTimeout(() => {
-        saveState();
-        const now = new Date();
-        memoStatus.textContent = `저장됨 ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-      }, 250);
-    });
-
-    // JSON 백업 복사 (iFrame 호환 document.execCommand 포함)
-    document.getElementById('btn-export-json').addEventListener('click', () => {
-      const jsonStr = JSON.stringify(state);
-      const ioBox = document.getElementById('json-io-box');
-      ioBox.value = jsonStr;
-      ioBox.select();
-      ioBox.setSelectionRange(0, jsonStr.length);
-      try {
-        document.execCommand('copy');
-        showToast('백업 JSON이 클립보드에 복사되었습니다!');
-      } catch (e) {
-        showToast('아래 입력창에 JSON이 출력되었습니다. 직접 복사해 주세요.');
-      }
-    });
-
-    // JSON 복원
-    document.getElementById('btn-import-json').addEventListener('click', () => {
-      const raw = document.getElementById('json-io-box').value.trim();
-      if (!raw) {
-        showToast('복원할 JSON 텍스트를 먼저 붙여넣어 주세요.');
-        return;
-      }
-      try {
-        const parsed = JSON.parse(raw);
-        if (typeof parsed !== 'object' || !parsed.stats) throw new Error('형식 오류');
-        state = {
-          ...structuredClone(DEFAULT_STATE),
-          ...parsed,
-          stats: { ...DEFAULT_STATE.stats, ...(parsed.stats || {}) },
-          skills: { ...structuredClone(DEFAULT_STATE.skills), ...(parsed.skills || {}) },
-          customChecks: { ...(parsed.customChecks || {}) },
-          myCustomV: { ...(parsed.myCustomV || {}) }
-        };
-        saveState();
-        renderAll();
-        showToast('데이터가 성공적으로 복원되었습니다!');
-      } catch (e) {
-        showToast('올바른 백업 JSON 형식이 아닙니다.');
-      }
-    });
-
-    // 전체 초기화 모달
-    const resetModal = document.getElementById('reset-modal');
-    document.getElementById('btn-reset-all').addEventListener('click', () => {
-      resetModal.classList.remove('hidden');
-      resetModal.classList.add('flex');
-    });
-    document.getElementById('cancel-reset-btn').addEventListener('click', () => {
-      resetModal.classList.add('hidden');
-      resetModal.classList.remove('flex');
-    });
-    document.getElementById('confirm-reset-btn').addEventListener('click', () => {
-      state = structuredClone(DEFAULT_STATE);
-      saveState();
-      document.getElementById('json-io-box').value = '';
-      resetModal.classList.add('hidden');
-      resetModal.classList.remove('flex');
-      renderAll();
-      showToast('모든 데이터가 초기화되었습니다.');
-    });
-
     // =========================================================================
-    // 8. 전체 초기 렌더링
+    // 9. 이벤트 바인딩 & 초기화 (DOMContentLoaded)
     // =========================================================================
     function renderAll() {
       renderBuildTab();
       renderWeaponsTab();
-      renderVehiclesTab();
       renderCustomTab();
-      initMemoTab();
+      renderVehiclesTab();
+      renderMemoTab();
+      updatePwaModeBadge();
       switchTab(state.activeTab || 'build');
     }
 
-    window.addEventListener('DOMContentLoaded', renderAll);
+    window.addEventListener('DOMContentLoaded', () => {
+      // 탭 네비게이션
+      document.querySelectorAll('.top-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 빌드 & 특전 컨트롤
+      document.getElementById('char-level-slider').addEventListener('input', (e) => {
+        state.level = parseInt(e.target.value, 10);
+        clampStatsToLevel();
+        saveState();
+        renderBuildTab();
+      });
+      document.getElementById('lvl-minus').addEventListener('click', () => {
+        if (state.level > 1) { state.level--; clampStatsToLevel(); saveState(); renderBuildTab(); }
+      });
+      document.getElementById('lvl-plus').addEventListener('click', () => {
+        if (state.level < 60) { state.level++; saveState(); renderBuildTab(); }
+      });
+      document.getElementById('reset-attrs-btn').addEventListener('click', () => {
+        state.stats = { body: 3, reflexes: 3, tech: 3, int: 3, cool: 3 };
+        state.activePreset = null;
+        saveState();
+        renderBuildTab();
+        showToast('특성 포인트가 초기화되었습니다.');
+      });
+      document.getElementById('relic-minus').addEventListener('click', () => {
+        if (state.relic > 0) { state.relic--; saveState(); renderBuildTab(); }
+      });
+      document.getElementById('relic-plus').addEventListener('click', () => {
+        if (state.relic < 15) { state.relic++; saveState(); renderBuildTab(); }
+      });
+
+      // 신화 무기 검색 & 필터
+      document.querySelectorAll('.wf-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.weaponFilter = btn.dataset.wf;
+          saveState();
+          renderWeaponsTab();
+        });
+      });
+      document.getElementById('weapon-search').addEventListener('input', (e) => {
+        weaponQuery = e.target.value;
+        renderWeaponsTab();
+      });
+
+      // 여캐 커스텀
+      document.getElementById('reset-custom-checks').addEventListener('click', () => {
+        state.customChecks[state.activeCustomPreset] = [];
+        saveState();
+        renderCustomTab();
+        showToast('현재 프리셋 체크가 초기화되었습니다.');
+      });
+      document.getElementById('my-custom-notes').addEventListener('input', (e) => {
+        state.myCustomNotes = e.target.value;
+        saveState();
+      });
+
+      // 메모 자동 저장
+      let memoTimer = null;
+      document.getElementById('memo-textarea').addEventListener('input', (e) => {
+        state.memo = e.target.value;
+        document.getElementById('memo-status').textContent = '저장 중...';
+        clearTimeout(memoTimer);
+        memoTimer = setTimeout(() => {
+          const now = new Date();
+          state.memoSavedAt = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+          saveState();
+          document.getElementById('memo-status').textContent = `저장됨 ${state.memoSavedAt}`;
+        }, 250);
+      });
+
+      // JSON 백업 복사 / 다운로드 / 복원
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        const jsonStr = JSON.stringify(state);
+        const ioBox = document.getElementById('json-io-box');
+        ioBox.value = jsonStr;
+        ioBox.select();
+        ioBox.setSelectionRange(0, jsonStr.length);
+        try {
+          document.execCommand('copy');
+          showToast('백업 JSON이 복사되었습니다!');
+        } catch (e) {
+          showToast('아래 입력창의 JSON을 직접 복사해 주세요.');
+        }
+      });
+
+      document.getElementById('btn-download-json').addEventListener('click', () => {
+        try {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'nc2077_terminal_backup.json';
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('JSON 백업 파일이 저장되었습니다.');
+        } catch (e) {
+          showToast('파일 저장에 실패했습니다. 백업 복사를 이용해 주세요.');
+        }
+      });
+
+      document.getElementById('btn-import-json').addEventListener('click', () => {
+        const raw = document.getElementById('json-io-box').value.trim();
+        if (!raw) { showToast('복원할 JSON을 먼저 붙여넣어 주세요.'); return; }
+        try {
+          state = mergeSafeState(JSON.parse(raw));
+          saveState();
+          renderAll();
+          showToast('데이터가 성공적으로 복원되었습니다!');
+        } catch (e) {
+          showToast('올바른 JSON 형식이 아닙니다.');
+        }
+      });
+
+      // 아이콘 모달
+      const appModal = document.getElementById('app-modal');
+      document.getElementById('open-app-modal').addEventListener('click', () => {
+        if (window.__NC_ICON_V22__) document.getElementById('modal-icon-img').src = window.__NC_ICON_V22__;
+        updatePwaModeBadge();
+        appModal.classList.remove('hidden');
+        appModal.classList.add('flex');
+      });
+      const closeAppModal = () => { appModal.classList.add('hidden'); appModal.classList.remove('flex'); };
+      document.getElementById('close-app-modal').addEventListener('click', closeAppModal);
+      document.getElementById('close-app-modal-btn').addEventListener('click', closeAppModal);
+      appModal.addEventListener('click', (e) => { if (e.target === appModal) closeAppModal(); });
+
+      // 전체 초기화 모달
+      const resetModal = document.getElementById('reset-modal');
+      document.getElementById('btn-reset-all').addEventListener('click', () => {
+        resetModal.classList.remove('hidden');
+        resetModal.classList.add('flex');
+      });
+      document.getElementById('cancel-reset-btn').addEventListener('click', () => {
+        resetModal.classList.add('hidden');
+        resetModal.classList.remove('flex');
+      });
+      document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+        state = getDefaultState();
+        saveState();
+        document.getElementById('json-io-box').value = '';
+        resetModal.classList.add('hidden');
+        resetModal.classList.remove('flex');
+        renderAll();
+        showToast('모든 데이터가 초기화되었습니다.');
+      });
+
+      renderAll();
+    });
   </script>
 </body>
 </html>
